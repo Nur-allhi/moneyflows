@@ -29,7 +29,7 @@ interface LedgerTableProps {
   onRowClick?: (row: LedgerRow, index: number) => void;
   desktop?: boolean;
   showBalance?: boolean;
-  /** T-175: adds an Account column beside Balance. The group ledger opts in;
+  /** T-180: adds an Account column beside Balance. The group ledger opts in;
    *  every other caller keeps the exact column set it has today. */
   showAccount?: boolean;
   /**

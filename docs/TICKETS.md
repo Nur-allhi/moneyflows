@@ -527,7 +527,7 @@ Branch `google_signin_backup`. Sequential tickets, one commit each. All UI passe
 3. `feat:` commit → MINOR bump 2.0.1 → 2.1.0 per VERSIONING.md §2→§3 (package.json + whatsNew.ts + CHANGELOG + AGENTS) in the release commit.
 **Acceptance:** /tags cards can be ordered alphabetically both ways; default stays most-used; no visual drift (tokens only, pill pattern reused); gates green.
 
-### T-175 - Group ledger shows each transaction's account and both sides of an internal movement
+### T-180 - Group ledger shows each transaction's account and both sides of an internal movement
 **Skill:** `senior-frontend`, `ui-ux-pro-max`, `code-reviewer`
 **Effort:** M
 **File(s):** `src/presentation/utils/groupLedgerLegs.ts` (new) + `__tests__/groupLedgerLegs.test.ts`, `src/presentation/screens/GroupLedgerScreen.tsx` + `.module.css`, `src/presentation/components/LedgerTable.tsx` + `.module.css`, `e2e/helpers/seed-tiny.ts`, `e2e/flows/07-groups.spec.ts`
@@ -538,7 +538,7 @@ Branch `google_signin_backup`. Sequential tickets, one commit each. All UI passe
 4. `feat:` → MINOR bump at release (v2.4.4 → v2.5.0) per VERSIONING.md §2→§3.
 **Acceptance:** opening a group shows which account every entry belongs to; the seeded internal "ATM Cash" transfer appears as one debit and one credit row with `DBBL → Cash` on each, the group total unchanged, and either row opens the same transaction detail; full gates green.
 
-### T-176 - Header bell shows backup and restore-point problems
+### T-181 - Header bell shows backup and restore-point problems
 **Skill:** `senior-frontend`
 **Effort:** M
 **File(s):** `src/presentation/hooks/useBackupAlerts.ts` (new) + `__tests__/useBackupAlerts.test.ts`, `src/presentation/components/BackupAlertsPanel.tsx` + `.module.css` (new), `Header.tsx` + `.module.css`, `settings/sections/useBackupState.ts`, `src/presentation/constants/config.ts`, `e2e/backup-alerts.spec.ts` (new)

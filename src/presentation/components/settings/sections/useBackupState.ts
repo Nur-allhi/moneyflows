@@ -10,7 +10,7 @@ export interface BackupFile {
   lastModified: number;
 }
 
-/** T-176: tell the header bell to re-read backup health right after a change. */
+/** T-181: tell the header bell to re-read backup health right after a change. */
 function announceBackupStatus(): void {
   window.dispatchEvent(new Event('moneyflows:backup-status'));
 }
