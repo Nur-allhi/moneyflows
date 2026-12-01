@@ -116,7 +116,7 @@ Dependencies: `T-124 → (T-125 ∥ T-126) → (T-127 ∥ T-128 ∥ T-129 ∥ T-
 
 Future V2 `T-119..T-123` — **complete**, shipped as v2.2.0 (2026-11-02).
 
-## Phase 16 — Theme (Light/Dark) + Accent Color (A1 + B1) — Planned
+## Phase 16 — Theme (Light/Dark) + Accent Color (A1 + B1) — **Complete**
 
 Plan: `docs/plans/THEME_ACCENT_PLAN.md` (approved 2026-10-02, branch `feature/theme-accent` off `dev`).
 Decision: A1 (`data-theme` token override, header sun/moon toggle, System/Light/Dark in Settings) + B1 (6 curated OKLCH accents in Settings). Defaults unchanged: dark + violet.
@@ -132,7 +132,7 @@ Decision: A1 (`data-theme` token override, header sun/moon toggle, System/Light/
 
 Dependencies: `T-132 → T-133 → (T-134 ∥ T-135) → T-136 → T-137`. Merge to `dev` only with user confirmation.
 
-## Phase 17 — Background Presets per Mode (Option A) — In Progress
+## Phase 17 — Background Presets per Mode (Option A) — **Complete**
 
 Approved 2026-10-02, built on `feature/theme-accent` (theme workstream). Curated bases only — luminance stays in-lane per mode so text contrast can't break. Dark: Obsidian/Midnight/Forest/Plum. Light: Paper/Sky/Sand/Mint.
 
@@ -142,7 +142,7 @@ Approved 2026-10-02, built on `feature/theme-accent` (theme workstream). Curated
 | T-139 | Appearance "Background" row (current-mode presets, reuses swatch styles) + `backgrounds.test.ts` sync guard | `senior-frontend` | S | **Complete** |
 | T-140 | Verification: computed bg per preset × mode, screenshots, gates | `code-reviewer` | S | **Complete** (8/8 presets resolve, dark/forest + picker screenshots, 0 errors) |
 
-## Phase 18 — Type Overhaul (Manrope + Inter-tnum + Anek Bangla, self-hosted) — In Progress
+## Phase 18 — Type Overhaul (Manrope + Inter-tnum + Anek Bangla, self-hosted) — **Complete**
 
 Plan approved 2026-10-02 (full scope, Manrope headings, Anek Bangla, mono kept for chrome). Branch `feature/theme-accent`.
 
@@ -268,7 +268,7 @@ Mobile-save → desktop-boot sees it. The 4 guards in plan §3 block merge if vi
 4. `DESIGN_IDENTITY.md §17` checklist for touched UI; typecheck + scoped lint + build + e2e `13-wizard` + `15-cloud-sync` green.
 **Acceptance:** fresh user picks a path in one tap; no dialog except genuine both-sides case; wizard e2e untouched-green.
 
-## Phase 20 — Sync UX Polish (user-approved improvements) — In Progress
+## Phase 20 — Sync UX Polish (user-approved improvements) — **Complete**
 
 Branch `google_signin_backup`. Sequential tickets, one commit each. All UI passes `DESIGN_IDENTITY.md §17`.
 

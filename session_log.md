@@ -1,5 +1,20 @@
 # MoneyFlows — Session Log
 
+## Session 2026-12-01 11:55
+
+### Changes
+- User asked to fix the stale ticket labels first. `docs/TICKETS.md`: four phase headers changed from `Planned` / `In Progress` to **Complete** — Phase 16 (line 119), Phase 17 (line 135), Phase 18 (line 145), Phase 20 (line 271). Checked first: every ticket in those phases (T-132–T-137, T-138–T-140, T-141–T-144, T-154–T-176) is already marked **Complete** and shipped, so only the four status words changed; no ticket rows, code, CHANGELOG or version bump (VERSIONING §3 rule 4 — docs with no user-visible change).
+- Duplicate ticket IDs T-175/T-176 (Phase 20's spinner/Privacy-Terms pair vs. the later group-ledger/header-bell pair) were **left unchanged** as historical record; a clarifying note is still awaiting the user's explicit choice (§3.10).
+
+### Skill(s) Used
+- None (docs-only status label correction; no skill-matched work)
+
+### Status
+- On `dev`, doc-only change to `docs/TICKETS.md` + this log entry. No open bugs; `master` untouched at v2.9.0.
+- **Next up:** user to choose one of the four candidates — behavioral e2e flows, dependency/bundle hygiene, S-5 search benchmark, accessibility checks (recommendation: accessibility checks on core screens). Also open: duplicate T-175/T-176 decision.
+
+---
+
 ## Session 2026-11-27 09:55
 
 ### Changes
