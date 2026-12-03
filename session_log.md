@@ -3485,3 +3485,15 @@ typecheck / full `eslint src --max-warnings 0` / vitest 31 / build pass on every
 - On `feature/amount-calculator`, one feature commit pending. Gates green: `typecheck` 0, `lint --max-warnings 0` 0, `build` green, unit **299/299**, Playwright **52/52** (48 existing + 4 new, including the phone guard).
 - Next: commit on the feature branch. Merge to `dev` and any release/MINOR bump need explicit user confirmation (§3.8/§3.12); no `master` merge without approval.
 
+## Session 2026-12-03 11:32 — release v2.10.0
+
+### Changes
+- **User explicitly approved** the full sequence: feature → `dev` → `master` → version bump (§3.8/§3.12 satisfied at this time).
+- `feature/amount-calculator` squashed into `dev` as one `feat(amount)` commit (`7364141`), closing T-182.
+- **MINOR bump 2.9.0 → 2.10.0** (VERSIONING §2 → §3, `feat:` wins): atomic commit touching `package.json:4` and the README badge, `CHANGELOG.md` (`[Unreleased]` → `[2.10.0] - 2026-12-03`, fresh placeholder on top), `whatsNew.ts` (newest-first, plain English), `AGENTS.md` §5 latest + branch map.
+- No session-log version bump (VERSIONING §3.4).
+
+### Status
+- Full gates on the final release tree: `typecheck` 0, `lint --max-warnings 0` 0, `build` green, unit **299/299**, Playwright **52/52**.
+- `master` release merge, annotated `v2.10.0` tag and push follow in this session.
+
