@@ -7,6 +7,9 @@ import { useSettingsStore } from '../../../presentation/stores/useSettingsStore'
 import { useTagStore } from '../../../presentation/stores/useTagStore';
 import { useReplay } from '../../../presentation/hooks/useReplay';
 import { getDatabase } from '../../../infrastructure/database/getDatabase';
+import { resolveAmountInput } from '../../../core/domain/calculator';
+import { useAmountCalculator } from '../../../presentation/hooks/useAmountCalculator';
+import { CalculationHint } from '../../../presentation/components/CalculationHint';
 import { formatAmount } from '../../../presentation/utils/format';
 import txStyles from '../../../presentation/modals/TransactionFormModal.module.css';
 import otherStyles from './OtherLedgerModals.module.css';
@@ -38,6 +41,7 @@ export function AddEntryModal({ isOpen, ledgerId, entryId, onClose }: { isOpen: 
   const [cancelKey, replayCancel] = useReplay();
   const [saveKey, replaySave] = useReplay();
   const [delCancelKey, replayDelCancel] = useReplay();
+  const amountCalc = useAmountCalculator({ value: amount, onChange: setAmount });
   const [delConfirmKey, replayDelConfirm] = useReplay();
 
   // T-122: retro-link — this entry may mirror an existing transaction. The
@@ -79,7 +83,7 @@ export function AddEntryModal({ isOpen, ledgerId, entryId, onClose }: { isOpen: 
 
   const handleSave = async () => {
     setError(null);
-    const amt = Number(amount);
+    const amt = Number(resolveAmountInput(amount));
     if (!amt || amt <= 0) { setError('Amount must be > 0'); return; }
     if (!description.trim()) { setError('Description required'); return; }
     if (!date) { setError('Date required'); return; }
@@ -120,7 +124,8 @@ export function AddEntryModal({ isOpen, ledgerId, entryId, onClose }: { isOpen: 
       </div>
       <div className={txStyles.fieldGroup}>
         <span className={txStyles.fieldLabel}>Amount</span>
-        <input type="number" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0.00" className={txStyles.inputField} />
+        <input type="text" inputMode={amountCalc.expression ? 'text' : 'decimal'} value={amount} onChange={(e) => amountCalc.handleChange(e.target.value)} onBlur={amountCalc.handleBlur} onKeyDown={(e) => { if (e.key === 'Enter') amountCalc.commit(); }} placeholder="0.00" className={txStyles.inputField} />
+        {amountCalc.expression && <CalculationHint preview={amountCalc.preview} invalid={amountCalc.invalid} />}
       </div>
       <div className={txStyles.fieldGroup}>
         <span className={txStyles.fieldLabel}>Tag (optional)</span>

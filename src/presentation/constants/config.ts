@@ -15,6 +15,9 @@ export const OVERSCAN = 3;
 /** T-177: how long the "Open in Ledger" destination row stays highlighted. */
 export const FOCUS_HIGHLIGHT_MS = 2_500;
 
+/** T-182: pause before an inline calculation shows its result. */
+export const CALCULATION_DELAY_MS = 500;
+
 export const STORAGE_KEY = 'moneyflows_db';
 export const EXPORT_FILENAME_PREFIX = 'moneyflows_';
 

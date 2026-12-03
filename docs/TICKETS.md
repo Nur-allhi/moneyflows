@@ -582,6 +582,17 @@ Branch `google_signin_backup`. Sequential tickets, one commit each. All UI passe
 4. `feat:` → MINOR bump at release per `VERSIONING.md` §2→§3.
 **Acceptance:** the tag ledger offers a working Download PDF button on desktop and phone, the file is a valid PDF named after the tag, its rows match the on-screen search/sort and its debit/credit columns agree with the register; no horizontal overflow at 390px or 1280px; full gates green.
 
+### T-182 - Inline calculator in money fields
+**Skill:** `senior-frontend`
+**Effort:** M
+**File(s):** `src/core/domain/calculator.ts` (new) + `__tests__/calculator.test.ts`, `src/presentation/hooks/useAmountCalculator.ts` (new), `src/presentation/components/CalculationHint.tsx` + `.module.css` (new), `src/presentation/constants/config.ts`, `FormField.tsx`, `TransactionFormModal.tsx`, `transactionForm/formFields.tsx`, `TransactionEditModal.tsx`, `AddAccountModal.tsx`, other-ledger `AddEntryModal.tsx` / `CreateLedgerModal.tsx` / `RenameLedgerModal.tsx`, `SetupWizard.tsx`, `e2e/calculator.spec.ts` (new)
+**Content:**
+1. Typing `=` as the first character of a money field switches it to expression mode (`+ - * /`, brackets, decimals, normal precedence). A hand-written parser in `core/domain` returns null for incomplete, malformed or divide-by-zero expressions — no `eval`. The shared `parseAmountInput` save-path parser is left untouched; saves receive a resolved numeric string from `resolveAmountInput`.
+2. One shared hook shows a non-destructive `= 10` chip after a 500ms pause, or "Finish the calculation" for an invalid expression. The field text stays the expression, so typing an operator after a preview extends it (`=5+4+1+`). Leaving the field (blur/Enter) commits the result as the field's value; invalid text is left for existing validation to reject.
+3. Wire every money field: new/edit transaction, add account initial balance, other-ledger entries and opening balances, setup starting balance. Settings number fields are explicitly out of scope. `inputMode` switches to the full keyboard in expression mode for phone entry.
+4. `feat:` → MINOR bump at release per `VERSIONING.md` §2→§3.
+**Acceptance:** `=5+4+1` previews `= 10` after a pause, typing `+` continues the expression, and blur/Enter commits `10` which is the number actually saved; `=8/0` and `=5+` never produce a value; ordinary number typing is unchanged; full gates green (typecheck, lint 0 warnings, build, unit, Playwright, `detect_changes`).
+
 ## Following Phase
 Candidates after cleanup: Other Ledgers V2 (dual-post, already spec'd), Supabase sync groundwork, budgets/goals expansion, CSV export.
 

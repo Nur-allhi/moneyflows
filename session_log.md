@@ -3467,3 +3467,21 @@ typecheck / full `eslint src --max-warnings 0` / vitest 31 / build pass on every
 - Full gates re-run on the final release tree: `typecheck` 0, `lint --max-warnings 0` 0, unit **257/257**, `build` green, **Playwright 37/37**.
 - `master` release merge + annotated `v2.5.0` tag + push to follow in this session.
 
+## Session 2026-12-03 11:25 — inline money calculator (T-182)
+
+### Changes
+- **T-182 implemented** on the new branch `feature/amount-calculator` (off `dev`, NOT merged anywhere). User approved the feature and clarified risk factors in plain English before the go-ahead; scope is **money fields only** — settings `LimitsFields` deliberately untouched.
+- New pure `src/core/domain/calculator.ts`: `=...` expressions with `+ - * /`, brackets, decimals and normal precedence, parsed by hand (no `eval`). Returns `null` for incomplete/malformed/divide-by-zero input; results rounded to 2 decimals. Ordinary number typing still delegates to the unchanged `sanitizeAmountInput`.
+- **Shared `parseAmountInput` was NOT modified** (GitNexus impact: HIGH, 8 callers, 2 submit processes). Instead `resolveAmountInput()` feeds a resolved numeric string to every save path: wizard submit/edits, Add Account, Other Ledger entry + both opening balances, Setup starting balance.
+- New `useAmountCalculator` hook (500ms debounce via `CALCULATION_DELAY_MS`, non-destructive preview, blur/Enter commit) and `CalculationHint` component + token-only CSS module (`= 10` chip / "Finish the calculation"). The field keeps the expression while previewing, so typing `+` continues `=5+4+1+`; `inputMode` switches to text in expression mode for phone keyboards.
+- Wizard `displayAmount` bypasses grouping in expression mode (otherwise `5+4+1` became `NaN` on screen). New `e2e/calculator.spec.ts`: preview after pause, continuation, invalid expressions never commit, actual saved amount, and a 390px no-overflow guard.
+- Docs: T-182 added to `docs/TICKETS.md`; `CHANGELOG [Unreleased] Added` entry; no version bump yet (MINOR 2.10.0 at release).
+- **GitNexus:** impact run before editing (`parseAmountInput` HIGH → left untouched; all other touched symbols LOW; ambiguous `SetupWizard` match confirmed by text search to one route import). `detect_changes --scope all`: 12 files, 8 symbols, risk LOW, 0 affected processes.
+
+### Skill(s) Used
+- senior-frontend
+
+### Status
+- On `feature/amount-calculator`, one feature commit pending. Gates green: `typecheck` 0, `lint --max-warnings 0` 0, `build` green, unit **299/299**, Playwright **52/52** (48 existing + 4 new, including the phone guard).
+- Next: commit on the feature branch. Merge to `dev` and any release/MINOR bump need explicit user confirmation (§3.8/§3.12); no `master` merge without approval.
+

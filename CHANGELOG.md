@@ -7,7 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-Placeholder
+### Added
+- **Inline calculator in money fields (T-182)** — type `=` in an amount field, then a small calculation like `5+4+1`. After a short pause the answer appears beside the field; keep typing to change it, or leave the field to use the answer as the amount. Works in transactions, loans, accounts, other ledgers and setup.
 
 ## [2.9.0] - 2026-11-27
 

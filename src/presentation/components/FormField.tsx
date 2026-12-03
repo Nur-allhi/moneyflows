@@ -1,6 +1,7 @@
 import type { InputHTMLAttributes, TextareaHTMLAttributes, SelectHTMLAttributes, ReactNode } from 'react';
-import { sanitizeAmountInput } from '../../core/domain/transactionRules';
 import { useSettingsStore } from '../stores/useSettingsStore';
+import { useAmountCalculator } from '../hooks/useAmountCalculator';
+import { CalculationHint } from './CalculationHint';
 import styles from './FormField.module.css';
 
 interface FormFieldProps {
@@ -74,6 +75,8 @@ interface AmountInputProps {
 
 export function AmountInput({ label, value, onChange, placeholder = '0.00', error, className = '' }: AmountInputProps) {
   const currency = useSettingsStore((s) => s.settings.currency);
+  const current = value ?? '';
+  const calc = useAmountCalculator({ value: current, onChange: (next) => onChange?.(next) });
   return (
     <FormField label={label} error={error} className={className}>
       <div className={styles.amountWrap}>
@@ -81,12 +84,15 @@ export function AmountInput({ label, value, onChange, placeholder = '0.00', erro
         <input
           className={styles.amountInput}
           type="text"
-          inputMode="decimal"
+          inputMode={calc.expression ? 'text' : 'decimal'}
           placeholder={placeholder}
-          value={value}
-          onChange={(e) => onChange?.(sanitizeAmountInput(e.target.value))}
+          value={current}
+          onChange={(e) => calc.handleChange(e.target.value)}
+          onBlur={calc.handleBlur}
+          onKeyDown={(e) => { if (e.key === 'Enter') calc.commit(); }}
         />
       </div>
+      {calc.expression && <CalculationHint preview={calc.preview} invalid={calc.invalid} />}
     </FormField>
   );
 }

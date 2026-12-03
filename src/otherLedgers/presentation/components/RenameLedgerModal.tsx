@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Modal, BottomSheet } from '../../../presentation/components';
 import { DatePicker } from '../../../components/ui/date-picker';
+import { resolveAmountInput } from '../../../core/domain/calculator';
+import { useAmountCalculator } from '../../../presentation/hooks/useAmountCalculator';
+import { CalculationHint } from '../../../presentation/components/CalculationHint';
 import { useOtherLedgerStore } from '../stores/useOtherLedgerStore';
 import { useMemberStore } from '../../../presentation/stores/useMemberStore';
 import { useAccountStore } from '../../../presentation/stores/useAccountStore';
@@ -38,6 +41,7 @@ export function RenameLedgerModal({ isOpen, ledger, onClose }: { isOpen: boolean
   const [ownerPicked, setOwnerPicked] = useState<string | null>(null);
   const [cancelKey, replayCancel] = useReplay();
   const [saveKey, replaySave] = useReplay();
+  const balanceCalc = useAmountCalculator({ value: openingBalance, onChange: setOpeningBalance });
 
   useEffect(() => {
     if (isOpen) {
@@ -70,7 +74,7 @@ export function RenameLedgerModal({ isOpen, ledger, onClose }: { isOpen: boolean
         ownerType,
         ownerMemberId: ownerType === 'member' ? ownerMemberId : undefined,
         ownerName: ownerType === 'external' ? ownerName : undefined,
-        openingBalance: Number(openingBalance) || 0,
+        openingBalance: Number(resolveAmountInput(openingBalance)) || 0,
       });
       onClose();
     } catch (e) {
@@ -117,7 +121,8 @@ export function RenameLedgerModal({ isOpen, ledger, onClose }: { isOpen: boolean
       )}
       <label className={txStyles.fieldGroup}>
         <span className={txStyles.fieldLabel}>Opening Balance</span>
-        <input type="number" value={openingBalance} onChange={(e) => setOpeningBalance(e.target.value)} className={txStyles.inputField} />
+        <input type="text" inputMode={balanceCalc.expression ? 'text' : 'decimal'} value={openingBalance} onChange={(e) => balanceCalc.handleChange(e.target.value)} onBlur={balanceCalc.handleBlur} onKeyDown={(e) => { if (e.key === 'Enter') balanceCalc.commit(); }} className={txStyles.inputField} />
+        {balanceCalc.expression && <CalculationHint preview={balanceCalc.preview} invalid={balanceCalc.invalid} />}
       </label>
       {error && <div className={otherStyles.errorText}>{error}</div>}
 
