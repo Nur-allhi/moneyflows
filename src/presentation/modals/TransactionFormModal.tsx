@@ -9,7 +9,8 @@ import { useTagStore } from '../stores/useTagStore';
 import { formatAmount } from '../utils/format';
 
 import type { Account } from '../../core/domain/Account';
-import { parseAmountInput, sanitizeAmountInput } from '../../core/domain/transactionRules';
+import { parseAmountInput } from '../../core/domain/transactionRules';
+import { isCalculation, resolveAmountInput } from '../../core/domain/calculator';
 import type { ValidationErrors } from './transactionForm/validation';
 import { FormFields } from './transactionForm/formFields';
 import { SourceDestinationPickers, BorrowerPicker, LenderPicker } from './transactionForm/pickers';
@@ -135,6 +136,7 @@ export function TransactionFormModal({
   // formatting the parsed number alone turned "100.50" into "100" on screen.
   const displayAmount = useMemo(() => {
     if (!rawAmount) return '';
+    if (isCalculation(rawAmount)) return rawAmount;
     const [whole, decimals] = rawAmount.split('.');
     const grouped = Intl.NumberFormat(locale).format(Number(whole || '0'));
     return decimals === undefined ? grouped : `${grouped}.${decimals}`;
@@ -144,7 +146,7 @@ export function TransactionFormModal({
     if (tab === 'income') return null;
     const accountId = (tab === 'loan' && loanAction === 'repay') ? selectedBorrowerId : source;
     if (!accountId) return null;
-    const amt = parseAmountInput(rawAmount);
+    const amt = parseAmountInput(resolveAmountInput(rawAmount));
     if (isNaN(amt) || amt <= 0) return null;
     const acct = accounts.find((a) => a.id === accountId);
     if (!acct || amt <= acct.balance) return null;
@@ -190,11 +192,12 @@ export function TransactionFormModal({
     });
   }, []);
 
-  const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    // Shared with the edit form so both accept the same characters (BUG-31).
-    setRawAmount(sanitizeAmountInput(e.target.value));
+  // The shared calculator hook sanitises and commits; the form keeps the raw
+  // text so an unfinished expression is never silently turned into an amount.
+  const handleAmountChange = useCallback((next: string) => {
+    setRawAmount(next);
     clearError('amount');
-  };
+  }, [clearError]);
 
   const handleAmountKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
@@ -210,7 +213,7 @@ export function TransactionFormModal({
   };
 
   const { handleSubmit, handleCreateCp } = useTxSubmit({
-    tab, rawAmount, description, source, destination, loanAction, selectedBorrowerId, date, tagName,
+    tab, rawAmount: resolveAmountInput(rawAmount), description, source, destination, loanAction, selectedBorrowerId, date, tagName,
     accounts, members, setErrors, onClose, setClosing, setDestination, setShowAddCp, setNewCpName, newCpName,
     selectedLenderId, lenderChoiceActive: showLenderChoice,
     ledgerOn, ledgerId, ledgerSide,

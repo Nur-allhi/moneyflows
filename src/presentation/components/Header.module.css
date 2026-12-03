@@ -226,7 +226,7 @@
   box-shadow: 0 0 20px var(--color-primary-glow);
 }
 
-/* Backup health pip (T-176): same 8px dot language as the sync indicator. */
+/* Backup health pip (T-181): same 8px dot language as the sync indicator. */
 .notifDot {
   position: absolute;
   right: 4px;

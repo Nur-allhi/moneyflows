@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { deriveBackupAlerts, type BackupAlertInputs } from '../useBackupAlerts';
 
-/** T-176: every bell alert is derived from one testable map, not scattered JSX checks. */
+/** T-181: every bell alert is derived from one testable map, not scattered JSX checks. */
 const healthy: BackupAlertInputs = {
   fsaSupported: true,
   folderSet: true,
@@ -16,7 +16,7 @@ function ids(inputs: BackupAlertInputs): string[] {
   return deriveBackupAlerts(inputs).map((a) => a.id);
 }
 
-describe('deriveBackupAlerts (T-176)', () => {
+describe('deriveBackupAlerts (T-181)', () => {
   it('stays quiet when every backup signal is healthy', () => {
     expect(deriveBackupAlerts(healthy)).toEqual([]);
   });

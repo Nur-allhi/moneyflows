@@ -10,6 +10,7 @@ import {
   validateTransactionFields,
   type TransactionFieldIssues,
 } from '../../core/domain/transactionRules';
+import { resolveAmountInput } from '../../core/domain/calculator';
 import { useReplay } from '../hooks/useReplay';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { formatAmount } from '../utils/format';
@@ -77,7 +78,7 @@ export function TransactionEditModal({ txId, onClose }: TransactionEditModalProp
     // Check the fields BEFORE writing anything, and keep the modal open when
     // they fail: it used to close unconditionally, so a rejected save looked
     // like a successful one (BUG-24).
-    const amountNum = parseAmountInput(amount);
+    const amountNum = parseAmountInput(resolveAmountInput(amount));
     const issues = validateTransactionFields({ amount: amountNum, description: desc, date });
     if (issues.amount || issues.description || issues.date) {
       setErrors(issues);

@@ -97,7 +97,7 @@ export function deriveBackupAlerts(i: BackupAlertInputs): BackupAlert[] {
 }
 
 /**
- * Header bell state (T-176). Cheap read-only poll over the same signals the
+ * Header bell state (T-181). Cheap read-only poll over the same signals the
  * Backup & Storage card shows. Cloud sync is deliberately excluded — it owns
  * the separate sync glyph in the header. Every read is isolated so one
  * unavailable source can never hide the other alerts.

@@ -45,7 +45,7 @@
   grid-template-columns: 140px 84px 1fr 130px 130px 130px;
 }
 
-/* T-175: group ledger keeps its Balance column and adds Account beside it.
+/* T-180: group ledger keeps its Balance column and adds Account beside it.
    Opt-in so the five other callers keep their exact 6-track grid. `:not(.noBalance)`
    matters: there is no `.showBalance` class on the container, so a plain
    `.desktop.showBalance.showAccount` selector would never match. */

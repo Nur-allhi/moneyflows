@@ -5,6 +5,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { Member } from '../../core/domain/Member';
 import { Account } from '../../core/domain/Account';
 import { Transaction } from '../../core/domain/Transaction';
+import { resolveAmountInput } from '../../core/domain/calculator';
 import type { AccountType } from '../../core/domain/Account';
 import { getDatabase } from '../../infrastructure/database/getDatabase';
 import { useMemberStore } from '../stores/useMemberStore';
@@ -12,6 +13,8 @@ import { useAccountStore } from '../stores/useAccountStore';
 import { googleAuth } from '../../infrastructure/database/GoogleAuth';
 import { GOOGLE_CLIENT_ID, isGoogleSyncConfigured } from '../constants/googleClient';
 import { useReplay } from '../hooks/useReplay';
+import { useAmountCalculator } from '../hooks/useAmountCalculator';
+import { CalculationHint } from '../components/CalculationHint';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { ProgressBar } from '../components/ProgressBar';
 import { ACCOUNT_TYPE_LABEL, ACCOUNT_TYPE_OPTIONS } from '../constants/labels';
@@ -28,6 +31,10 @@ export function SetupWizard() {
   const [step, setStep] = useState(0);
   const [memberNames, setMemberNames] = useState<string[]>(['']);
   const [accountDraft, setAccountDraft] = useState<{ memberIdx: number; name: string; type: AccountType; balance: string }>({ memberIdx: 0, name: '', type: 'bank', balance: '0' });
+  const balanceCalc = useAmountCalculator({
+    value: accountDraft.balance,
+    onChange: (balance) => setAccountDraft((p) => ({ ...p, balance: p.balance.startsWith('=') ? balance : balance.replace(/[^0-9]/g, '') })),
+  });
   const [accountsAdded, setAccountsAdded] = useState<{ name: string; type: AccountType; memberName: string }[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [authBusy, setAuthBusy] = useState(false);
@@ -118,7 +125,7 @@ export function SetupWizard() {
       // which replays transactions only.
       const acc = new Account(uuidv4(), member.id, accountDraft.name.trim(), accountDraft.type, 0);
       await db.saveAccount(acc);
-      const starting = Number(accountDraft.balance) || 0;
+      const starting = Number(resolveAmountInput(accountDraft.balance)) || 0;
       if (starting > 0) {
         await db.saveTransaction(new Transaction(
           uuidv4(), 'income', 'Opening Balance', starting,
@@ -212,7 +219,8 @@ export function SetupWizard() {
                 </button>
               </div>
               <input className={styles.input} placeholder="Account name (e.g. bKash)" value={accountDraft.name} onChange={(e) => setAccountDraft((p) => ({ ...p, name: e.target.value }))} />
-              <input className={styles.input} placeholder="Starting balance (optional)" inputMode="numeric" value={accountDraft.balance} onChange={(e) => setAccountDraft((p) => ({ ...p, balance: e.target.value.replace(/[^0-9]/g, '') }))} />
+              <input className={styles.input} placeholder="Starting balance (optional)" inputMode={balanceCalc.expression ? 'text' : 'numeric'} value={accountDraft.balance} onChange={(e) => balanceCalc.handleChange(e.target.value)} onBlur={balanceCalc.handleBlur} onKeyDown={(e) => { if (e.key === 'Enter') balanceCalc.commit(); }} />
+              {balanceCalc.expression && <CalculationHint preview={balanceCalc.preview} invalid={balanceCalc.invalid} />}
               <button className={`${styles.ghost} ${addAcctKey > 0 ? 'anim-pop' : ''}`} onClick={() => { replayAddAcct(); void handleAddAccount(); }}><span className="anim-target" key={addAcctKey}>+ Add account</span></button>
               {accountsAdded.length > 0 && (
                 <div className={styles.added}>

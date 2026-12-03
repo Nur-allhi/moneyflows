@@ -116,7 +116,7 @@ Dependencies: `T-124 → (T-125 ∥ T-126) → (T-127 ∥ T-128 ∥ T-129 ∥ T-
 
 Future V2 `T-119..T-123` — **complete**, shipped as v2.2.0 (2026-11-02).
 
-## Phase 16 — Theme (Light/Dark) + Accent Color (A1 + B1) — Planned
+## Phase 16 — Theme (Light/Dark) + Accent Color (A1 + B1) — **Complete**
 
 Plan: `docs/plans/THEME_ACCENT_PLAN.md` (approved 2026-10-02, branch `feature/theme-accent` off `dev`).
 Decision: A1 (`data-theme` token override, header sun/moon toggle, System/Light/Dark in Settings) + B1 (6 curated OKLCH accents in Settings). Defaults unchanged: dark + violet.
@@ -132,7 +132,7 @@ Decision: A1 (`data-theme` token override, header sun/moon toggle, System/Light/
 
 Dependencies: `T-132 → T-133 → (T-134 ∥ T-135) → T-136 → T-137`. Merge to `dev` only with user confirmation.
 
-## Phase 17 — Background Presets per Mode (Option A) — In Progress
+## Phase 17 — Background Presets per Mode (Option A) — **Complete**
 
 Approved 2026-10-02, built on `feature/theme-accent` (theme workstream). Curated bases only — luminance stays in-lane per mode so text contrast can't break. Dark: Obsidian/Midnight/Forest/Plum. Light: Paper/Sky/Sand/Mint.
 
@@ -142,7 +142,7 @@ Approved 2026-10-02, built on `feature/theme-accent` (theme workstream). Curated
 | T-139 | Appearance "Background" row (current-mode presets, reuses swatch styles) + `backgrounds.test.ts` sync guard | `senior-frontend` | S | **Complete** |
 | T-140 | Verification: computed bg per preset × mode, screenshots, gates | `code-reviewer` | S | **Complete** (8/8 presets resolve, dark/forest + picker screenshots, 0 errors) |
 
-## Phase 18 — Type Overhaul (Manrope + Inter-tnum + Anek Bangla, self-hosted) — In Progress
+## Phase 18 — Type Overhaul (Manrope + Inter-tnum + Anek Bangla, self-hosted) — **Complete**
 
 Plan approved 2026-10-02 (full scope, Manrope headings, Anek Bangla, mono kept for chrome). Branch `feature/theme-accent`.
 
@@ -268,7 +268,7 @@ Mobile-save → desktop-boot sees it. The 4 guards in plan §3 block merge if vi
 4. `DESIGN_IDENTITY.md §17` checklist for touched UI; typecheck + scoped lint + build + e2e `13-wizard` + `15-cloud-sync` green.
 **Acceptance:** fresh user picks a path in one tap; no dialog except genuine both-sides case; wizard e2e untouched-green.
 
-## Phase 20 — Sync UX Polish (user-approved improvements) — In Progress
+## Phase 20 — Sync UX Polish (user-approved improvements) — **Complete**
 
 Branch `google_signin_backup`. Sequential tickets, one commit each. All UI passes `DESIGN_IDENTITY.md §17`.
 
@@ -527,7 +527,7 @@ Branch `google_signin_backup`. Sequential tickets, one commit each. All UI passe
 3. `feat:` commit → MINOR bump 2.0.1 → 2.1.0 per VERSIONING.md §2→§3 (package.json + whatsNew.ts + CHANGELOG + AGENTS) in the release commit.
 **Acceptance:** /tags cards can be ordered alphabetically both ways; default stays most-used; no visual drift (tokens only, pill pattern reused); gates green.
 
-### T-175 - Group ledger shows each transaction's account and both sides of an internal movement
+### T-180 - Group ledger shows each transaction's account and both sides of an internal movement
 **Skill:** `senior-frontend`, `ui-ux-pro-max`, `code-reviewer`
 **Effort:** M
 **File(s):** `src/presentation/utils/groupLedgerLegs.ts` (new) + `__tests__/groupLedgerLegs.test.ts`, `src/presentation/screens/GroupLedgerScreen.tsx` + `.module.css`, `src/presentation/components/LedgerTable.tsx` + `.module.css`, `e2e/helpers/seed-tiny.ts`, `e2e/flows/07-groups.spec.ts`
@@ -538,7 +538,7 @@ Branch `google_signin_backup`. Sequential tickets, one commit each. All UI passe
 4. `feat:` → MINOR bump at release (v2.4.4 → v2.5.0) per VERSIONING.md §2→§3.
 **Acceptance:** opening a group shows which account every entry belongs to; the seeded internal "ATM Cash" transfer appears as one debit and one credit row with `DBBL → Cash` on each, the group total unchanged, and either row opens the same transaction detail; full gates green.
 
-### T-176 - Header bell shows backup and restore-point problems
+### T-181 - Header bell shows backup and restore-point problems
 **Skill:** `senior-frontend`
 **Effort:** M
 **File(s):** `src/presentation/hooks/useBackupAlerts.ts` (new) + `__tests__/useBackupAlerts.test.ts`, `src/presentation/components/BackupAlertsPanel.tsx` + `.module.css` (new), `Header.tsx` + `.module.css`, `settings/sections/useBackupState.ts`, `src/presentation/constants/config.ts`, `e2e/backup-alerts.spec.ts` (new)
@@ -581,6 +581,17 @@ Branch `google_signin_backup`. Sequential tickets, one commit each. All UI passe
 3. Keep the row-building logic in a pure helper with unit tests; cover the download on desktop, phone and after a search narrowing in Playwright.
 4. `feat:` → MINOR bump at release per `VERSIONING.md` §2→§3.
 **Acceptance:** the tag ledger offers a working Download PDF button on desktop and phone, the file is a valid PDF named after the tag, its rows match the on-screen search/sort and its debit/credit columns agree with the register; no horizontal overflow at 390px or 1280px; full gates green.
+
+### T-182 - Inline calculator in money fields
+**Skill:** `senior-frontend`
+**Effort:** M
+**File(s):** `src/core/domain/calculator.ts` (new) + `__tests__/calculator.test.ts`, `src/presentation/hooks/useAmountCalculator.ts` (new), `src/presentation/components/CalculationHint.tsx` + `.module.css` (new), `src/presentation/constants/config.ts`, `FormField.tsx`, `TransactionFormModal.tsx`, `transactionForm/formFields.tsx`, `TransactionEditModal.tsx`, `AddAccountModal.tsx`, other-ledger `AddEntryModal.tsx` / `CreateLedgerModal.tsx` / `RenameLedgerModal.tsx`, `SetupWizard.tsx`, `e2e/calculator.spec.ts` (new)
+**Content:**
+1. Typing `=` as the first character of a money field switches it to expression mode (`+ - * /`, brackets, decimals, normal precedence). A hand-written parser in `core/domain` returns null for incomplete, malformed or divide-by-zero expressions — no `eval`. The shared `parseAmountInput` save-path parser is left untouched; saves receive a resolved numeric string from `resolveAmountInput`.
+2. One shared hook shows a non-destructive `= 10` chip after a 500ms pause, or "Finish the calculation" for an invalid expression. The field text stays the expression, so typing an operator after a preview extends it (`=5+4+1+`). Leaving the field (blur/Enter) commits the result as the field's value; invalid text is left for existing validation to reject.
+3. Wire every money field: new/edit transaction, add account initial balance, other-ledger entries and opening balances, setup starting balance. Settings number fields are explicitly out of scope. `inputMode` switches to the full keyboard in expression mode for phone entry.
+4. `feat:` → MINOR bump at release per `VERSIONING.md` §2→§3.
+**Acceptance:** `=5+4+1` previews `= 10` after a pause, typing `+` continues the expression, and blur/Enter commits `10` which is the number actually saved; `=8/0` and `=5+` never produce a value; ordinary number typing is unchanged; full gates green (typecheck, lint 0 warnings, build, unit, Playwright, `detect_changes`).
 
 ## Following Phase
 Candidates after cleanup: Other Ledgers V2 (dual-post, already spec'd), Supabase sync groundwork, budgets/goals expansion, CSV export.

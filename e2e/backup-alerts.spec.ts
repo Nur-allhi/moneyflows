@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-/** T-176: the header bell must surface backup/restore-point problems, not just wiggle. */
+/** T-181: the header bell must surface backup/restore-point problems, not just wiggle. */
 test.describe('backup alerts in the header bell', () => {
   test('warns when no backup folder is chosen and deep-links to Backup settings', async ({ page }) => {
     await page.goto('/');

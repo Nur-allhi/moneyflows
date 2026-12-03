@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Placeholder
 
+## [2.10.0] - 2026-12-03
+
+### Added
+- **Inline calculator in money fields (T-182)** — type `=` in an amount field, then a small calculation like `5+4+1`. After a short pause the answer appears beside the field; keep typing to change it, or leave the field to use the answer as the amount. Works in transactions, loans, accounts, other ledgers and setup.
+
 ## [2.9.0] - 2026-11-27
 
 ### Added
@@ -33,7 +38,7 @@ Placeholder
 ## [2.6.0] - 2026-11-26
 
 ### Added
-- **The header bell now warns about backup problems (T-176)** — a dot appears on the bell when a backup folder has not been chosen, its permission was lost, no restore points exist, the last save failed, folder or record checks need attention, or this browser cannot back up to a folder. Clicking the bell opens a list of exactly what is wrong, with a button that takes you straight to Backup & Storage. The dot refreshes on its own and updates immediately after you change a backup setting. Cloud sync keeps its separate status icon.
+- **The header bell now warns about backup problems (T-181)** — a dot appears on the bell when a backup folder has not been chosen, its permission was lost, no restore points exist, the last save failed, folder or record checks need attention, or this browser cannot back up to a folder. Clicking the bell opens a list of exactly what is wrong, with a button that takes you straight to Backup & Storage. The dot refreshes on its own and updates immediately after you change a backup setting. Cloud sync keeps its separate status icon.
 
 ### Fixed
 - **Backup alerts button is inset correctly (BUG-63)** — the "Open Backup settings" button no longer hugs the modal's right and bottom edges; it uses the same spacing as the app's other modal footers.
@@ -41,7 +46,7 @@ Placeholder
 ## [2.5.0] - 2026-11-25
 
 ### Added
-- **Group ledger now shows where every transaction happened (T-175)** — each entry carries its account route (`DBBL → Cash`), on desktop in a new Account column beside Balance and on phones as a line under the description. When a movement goes between two accounts that are both in the group, it appears twice: once as money leaving one account and once as money arriving in the other. Both lines share the same running group balance (the group's total does not change) and both open the same transaction details.
+- **Group ledger now shows where every transaction happened (T-180)** — each entry carries its account route (`DBBL → Cash`), on desktop in a new Account column beside Balance and on phones as a line under the description. When a movement goes between two accounts that are both in the group, it appears twice: once as money leaving one account and once as money arriving in the other. Both lines share the same running group balance (the group's total does not change) and both open the same transaction details.
 
 ### Fixed
 - **Long account routes are readable everywhere (BUG-62)** — the desktop Account cell and the phone's account line still stay on one line, but now carry the full route in a hover/press tooltip instead of losing the tail to `...`. The PDF no longer has a cramped Account column that collided with the Debit amounts: the route sits on a second line under the Description, with the extra width going back to that column.

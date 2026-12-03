@@ -7,6 +7,14 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    version: '2.10.0',
+    items: [
+      'You can now do a small calculation right inside an amount field. Type = first, then something like 5+4+1, and the answer appears under the field after a short pause.',
+      'Keep typing to change the calculation, or leave the field to use the answer as the amount. It works for transactions, loans, accounts, other ledgers and setup.',
+      'If a calculation cannot be finished, you now see a friendly hint instead of a wrong amount being saved.',
+    ],
+  },
+  {
     version: '2.9.0',
     items: [
       'You can now download a PDF of any tag ledger. It follows the search and sort order you are looking at, and works on your phone too.',

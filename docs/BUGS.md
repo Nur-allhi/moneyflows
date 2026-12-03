@@ -56,12 +56,12 @@ Living queue of known issues. Maintained per the BUG TRACKING PROTOCOL (AGENTS.m
 
 - **Status:** fixed
 - **Severity:** low
-- **Found:** 2026-11-26 (during: user review of the T-176 header bell notification panel, with screenshot)
+- **Found:** 2026-11-26 (during: user review of the T-181 header bell notification panel, with screenshot)
 - **Location:** `src/presentation/components/BackupAlertsPanel.module.css` (`.footer`)
 - **Description:** In the desktop "Backup alerts" modal, the "Open Backup settings" button sits flush against the right border (and too close to the bottom) instead of being inset like the other modal buttons. Expected: the same breathing room as the app's standard Modal footer.
 - **Root Cause:** the panel passes its own `footer` element to `Modal`, which replaces `Modal.module.css`'s `.footer` (`padding: 0 24px 20px`) with the panel's own `.footer` that only set `display: flex` and `justify-content: flex-end` — no padding at all.
 - **Fix Approach:** user asked to fix immediately — give the panel's `.footer` the same token-based padding as the standard Modal footer (`var(--space-6)` sides, `var(--space-5)` bottom) plus a small top gap. No behaviour change.
-- **Resolved:** 2026-11-26 — fixed on `feature/backup-health-notifications` in a follow-up `fix:` commit after T-176. Verified by Playwright screenshot of the desktop modal: button inset on the right and bottom like the standard Modal footer.
+- **Resolved:** 2026-11-26 — fixed on `feature/backup-health-notifications` in a follow-up `fix:` commit after T-181. Verified by Playwright screenshot of the desktop modal: button inset on the right and bottom like the standard Modal footer.
 
 ---
 
@@ -69,12 +69,12 @@ Living queue of known issues. Maintained per the BUG TRACKING PROTOCOL (AGENTS.m
 
 - **Status:** fixed
 - **Severity:** medium
-- **Found:** 2026-11-25 (during: user review of the T-175 group ledger, with screenshots of the desktop table and the exported PDF)
+- **Found:** 2026-11-25 (during: user review of the T-180 group ledger, with screenshots of the desktop table and the exported PDF)
 - **Location:** `src/presentation/components/LedgerTable.module.css` (`.account` nowrap/ellipsis + the new `140px 84px 1fr 150px 120px 120px 120px` grid), `src/presentation/screens/GroupLedgerScreen.tsx` (`handleDownloadPdf` Account cell / `columnStyles[3]`), `src/presentation/screens/GroupLedgerScreen.module.css` (`.txAccount` nowrap/ellipsis)
-- **Description:** After T-175 added the Account column, long account routes are not fully readable. Desktop shows `Standard Bank → Bagda...` / `Standard Bank → Easter...` with the tail replaced by an ellipsis. In the exported PDF the Account cell text collides with the Debit column (`Standard Bank → B` followed by a stray `C` before `79,500 BDT`) and long names such as `Standard Bank → B... Trading Corporation` wrap awkwardly. Expected: the whole route is visible on every surface without overlapping the money columns.
-- **Root Cause:** `LedgerTable`'s shared `.account` cell is `white-space: nowrap; overflow: hidden; text-overflow: ellipsis` and the T-175 grid gives it only 150px; the mobile `.txAccount` repeats the same ellipsis rule. The PDF gives Account a fixed 38mm cell with no explicit break at the `→`, so a long route runs into the neighbouring Debit cell instead of wrapping cleanly.
+- **Description:** After T-180 added the Account column, long account routes are not fully readable. Desktop shows `Standard Bank → Bagda...` / `Standard Bank → Easter...` with the tail replaced by an ellipsis. In the exported PDF the Account cell text collides with the Debit column (`Standard Bank → B` followed by a stray `C` before `79,500 BDT`) and long names such as `Standard Bank → B... Trading Corporation` wrap awkwardly. Expected: the whole route is visible on every surface without overlapping the money columns.
+- **Root Cause:** `LedgerTable`'s shared `.account` cell is `white-space: nowrap; overflow: hidden; text-overflow: ellipsis` and the T-180 grid gives it only 150px; the mobile `.txAccount` repeats the same ellipsis rule. The PDF gives Account a fixed 38mm cell with no explicit break at the `→`, so a long route runs into the neighbouring Debit cell instead of wrapping cleanly.
 - **Fix Approach:** **user's call (§3.10):** on screen, keep the compact one-line Account cell and its ellipsis, but expose the whole route through a native `title` tooltip on desktop and phone. In the PDF, drop the Account column entirely and place the route on a second line under Description, giving that column back the width the Account column used to take. The route is written with `->` there: jsPDF's built-in Helvetica (WinAnsi) cannot encode the `→` glyph and exported it as garbage characters.
-- **Resolved:** 2026-11-25 — fixed on `feature/group-ledger-account-detail` (separate `fix:` commit after the T-175 feature commit). Verified by exporting the seeded group PDF and extracting its text: six columns, `DBBL -> Cash` under the description, no overlap; desktop/phone assertions cover the full-route tooltip.
+- **Resolved:** 2026-11-25 — fixed on `feature/group-ledger-account-detail` (separate `fix:` commit after the T-180 feature commit). Verified by exporting the seeded group PDF and extracting its text: six columns, `DBBL -> Cash` under the description, no overlap; desktop/phone assertions cover the full-route tooltip.
 
 ---
 

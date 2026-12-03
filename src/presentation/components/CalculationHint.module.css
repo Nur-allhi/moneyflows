@@ -1,0 +1,25 @@
+.hint {
+  display: flex;
+  align-items: center;
+  min-height: var(--space-5);
+  margin-top: var(--space-1);
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: color-mix(in oklch, var(--color-primary) 12%, var(--color-surface));
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.invalid {
+  color: var(--color-expense);
+}

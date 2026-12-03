@@ -1,5 +1,50 @@
 # MoneyFlows — Session Log
 
+## Session 2026-12-01 12:00
+
+### Changes
+- User chose **renumbering** the later duplicated ticket pair (§3.10): **T-175 (group ledger) → T-180**, **T-176 (header bell) → T-181**. All November references updated: `AGENTS.md` §5, `CHANGELOG.md` v2.5.0/v2.6.0 entries, `docs/TICKETS.md` ticket headings, `docs/BUGS.md` BUG-62/BUG-63, November entries of this log, and comment-only references in `e2e/backup-alerts.spec.ts`, `e2e/helpers/seed-tiny.ts`, `useBackupAlerts.test.ts`, `useBackupAlerts.ts`, `GroupLedgerScreen.tsx`, `GroupLedgerScreen.module.css`, `LedgerTable.tsx`, `LedgerTable.module.css`, `Header.module.css`, `useBackupState.ts`.
+- Original October Phase 20 tickets keep **T-175** (spinner orbit) and **T-176** (Privacy + Terms) unchanged — the IDs are now unique in live docs. Git commit messages are immutable history and were **not** rewritten (e.g. `67ed124`, `566025e` still carry the old numbers). No code behaviour changed — source edits are comments/test titles only; no version bump (VERSIONING §3 rule 4).
+
+### Skill(s) Used
+- None (documentation and comment renumbering)
+
+### Status
+- On `dev` with docs/comment-only changes; no version bump, `master` untouched at v2.9.0. No open bugs.
+- **Next up:** user to choose one of — behavioral e2e flows, dependency/bundle hygiene, S-5 search benchmark, accessibility checks (recommendation: accessibility checks on core screens).
+
+---
+
+## Session 2026-12-01 11:55
+
+### Changes
+- User asked to fix the stale ticket labels first. `docs/TICKETS.md`: four phase headers changed from `Planned` / `In Progress` to **Complete** — Phase 16 (line 119), Phase 17 (line 135), Phase 18 (line 145), Phase 20 (line 271). Checked first: every ticket in those phases (T-132–T-137, T-138–T-140, T-141–T-144, T-154–T-176) is already marked **Complete** and shipped, so only the four status words changed; no ticket rows, code, CHANGELOG or version bump (VERSIONING §3 rule 4 — docs with no user-visible change).
+- Duplicate ticket IDs T-175/T-176 (Phase 20's spinner/Privacy-Terms pair vs. the later group-ledger/header-bell pair): user chose to renumber the later pair (§3.10) — group ledger → **T-180**, header bell → **T-181** (see next entry). The original Phase 20 pair keeps T-175/T-176.
+
+### Skill(s) Used
+- None (docs-only status label correction; no skill-matched work)
+
+### Status
+- On `dev`, doc-only change to `docs/TICKETS.md` + this log entry. No open bugs; `master` untouched at v2.9.0.
+- **Next up:** user to choose one of the four candidates — behavioral e2e flows, dependency/bundle hygiene, S-5 search benchmark, accessibility checks (recommendation: accessibility checks on core screens). Duplicate-ID decision resolved in the next entry.
+
+---
+
+## Session 2026-11-27 09:55
+
+### Changes
+- User approved the v2.9.0 release. Atomic **MINOR bump v2.8.0 → v2.9.0** on `dev` as `5569f82` (four touchpoints: `package.json`, `whatsNew.ts` newest entry with three plain-English bullets, `CHANGELOG.md` `[Unreleased]` → `[2.9.0] - 2026-11-27` + fresh placeholder, `AGENTS.md` §5 Latest/Previous). No version string written into `session_log.md`.
+- Re-ran all gates on the release result: typecheck 0, lint `--max-warnings 0` 0 warnings, build, 288 unit, 48/48 Playwright; `detect_changes --scope compare --base-ref master`: 15 files / 4 symbols, risk low, no partial/truncated.
+- **Released:** merged `dev → master` with `--no-ff` as `6e36d6e` ("Merge dev: tag ledger PDF export + account-owner member column + v2.9.0"), annotated tag `v2.9.0` created on master, pushed `master` + tag, then fast-forwarded `dev` to the merge commit and pushed it. `master` and `dev` are both at `6e36d6e`.
+
+### Skill(s) Used
+- gitnexus (release/version protocol), code-reviewer (gate checklist)
+
+### Status
+- **v2.9.0 is live on `master`.** T-179 (tag ledger PDF export) + BUG-65 (account-owner Member column) shipped together. No open bugs. **Next up:** behavioral e2e flows, dependency/bundle hygiene, S-5 search benchmark, accessibility checks.
+
+---
+
 ## Session 2026-11-27 09:38
 
 ### Changes
@@ -121,7 +166,7 @@
 ## Session 2026-11-26 00:20
 
 ### Changes
-- **v2.6.0 released.** T-176 + BUG-63 merged from `feature/backup-health-notifications` into `dev` as a squash commit `566025e` (user approval §3.12 given in-conversation). Atomic MINOR bump (`chore(release): v2.6.0 + changelog/whatsNew`, `c8dd282`) touched all four touchpoints: `package.json` 2.5.0 → 2.6.0, `whatsNew.ts` newest entry, `CHANGELOG.md` `[Unreleased]` → `[2.6.0] - 2026-11-26` + fresh placeholder, `AGENTS.md` §5 Latest/branch map.
+- **v2.6.0 released.** T-181 + BUG-63 merged from `feature/backup-health-notifications` into `dev` as a squash commit `566025e` (user approval §3.12 given in-conversation). Atomic MINOR bump (`chore(release): v2.6.0 + changelog/whatsNew`, `c8dd282`) touched all four touchpoints: `package.json` 2.5.0 → 2.6.0, `whatsNew.ts` newest entry, `CHANGELOG.md` `[Unreleased]` → `[2.6.0] - 2026-11-26` + fresh placeholder, `AGENTS.md` §5 Latest/branch map.
 - `dev → master` merged with `--no-ff` as `3c9f3eb` ("Merge dev: backup health bell + v2.6.0"), annotated tag `v2.6.0` created on master. Pushed `master`, `dev` and the tag to `origin`; `dev` fast-forwarded to the same commit.
 - No code changed in this step — docs/branch operations only.
 
@@ -138,7 +183,7 @@
 ## Session 2026-11-26 00:05
 
 ### Changes
-- **BUG-63 logged then fixed** (user reported from a screenshot of T-176's panel; §3.11 followed — logged before touching code): the desktop "Open Backup settings" button was flush with the modal's right/bottom edge. Root cause: passing a custom `footer` to `Modal` replaces `Modal.module.css`'s padded `.footer`, and the panel's own `.footer` had no padding. Added token-based padding (`var(--space-2) var(--space-6) var(--space-5)`) to `BackupAlertsPanel.module.css`.
+- **BUG-63 logged then fixed** (user reported from a screenshot of T-181's panel; §3.11 followed — logged before touching code): the desktop "Open Backup settings" button was flush with the modal's right/bottom edge. Root cause: passing a custom `footer` to `Modal` replaces `Modal.module.css`'s padded `.footer`, and the panel's own `.footer` had no padding. Added token-based padding (`var(--space-2) var(--space-6) var(--space-5)`) to `BackupAlertsPanel.module.css`.
 - Docs updated in the same change: `docs/BUGS.md` BUG-63 → fixed with Resolved line, `CHANGELOG.md` `[Unreleased]` Fixed entry.
 
 ### Skill(s) Used
@@ -153,12 +198,12 @@
 ## Session 2026-11-25 23:58
 
 ### Changes
-- **T-176 implemented on new branch `feature/backup-health-notifications`** (created from `dev` at v2.5.0, clean tree): the header bell is now a real backup-health notifier instead of a decorative ring.
+- **T-181 implemented on new branch `feature/backup-health-notifications`** (created from `dev` at v2.5.0, clean tree): the header bell is now a real backup-health notifier instead of a decorative ring.
   - New `src/presentation/hooks/useBackupAlerts.ts`: one read-only `deriveBackupAlerts()` map (unit-tested) over browser support, folder chosen, folder permission, folder files, restore points, last save failure and integrity scan; cloud sync excluded (own glyph). Cheap poll at `BACKUP_ALERT_POLL_MS` (60s, new constant in `config.ts`) plus route change, tab focus and `moneyflows:backup-status` event; every read isolated so one failure hides nothing.
   - New `src/presentation/components/BackupAlertsPanel.tsx` + `.module.css`: responsive Modal/BottomSheet (§9) listing each issue in plain language with a deep link to `/settings?tab=backup`; honest "no problems" state; token-only CSS, reuses `anim-pop`/`anim-target`.
   - `Header.tsx` + `.module.css`: bell gets a warn/info dot + summary `title`/`aria-label` and `data-testid`s; panel rendered **outside `<header>`** — a visual check caught the fixed overlay being clipped by the header's containing block when nested inside it.
   - `settings/sections/useBackupState.ts`: announce `moneyflows:backup-status` from pick/reauthorize/stop-folder handlers so the badge clears immediately.
-  - Docs: `CHANGELOG.md` `[Unreleased]` Added, new T-176 in `docs/TICKETS.md`.
+  - Docs: `CHANGELOG.md` `[Unreleased]` Added, new T-181 in `docs/TICKETS.md`.
   - Tests: new `src/presentation/hooks/__tests__/useBackupAlerts.test.ts` (10 cases) and `e2e/backup-alerts.spec.ts` (2 cases — badge + panel + deep link; folder chosen via a real OPFS handle makes the badge clear without reload).
 
 ### Skill(s) Used
@@ -3379,7 +3424,7 @@ typecheck / full `eslint src --max-warnings 0` / vitest 31 / build pass on every
 
 ### Changes
 - **Process:** session-start ritual read (last log entry + AGENTS.md §5); repo was clean at `fd620f1` / v2.4.4 with everything merged. User asked for a group-ledger change; four decisions were surfaced and answered (§3.10): dedicated Account column + mobile line; internal split legs keep the same unchanged balance; split **any** transaction whose two accounts are both in the group (not just `transfer`); PDF gets full parity. User then asked for the plan in plain English with a real example before approving. All work is on the new branch `feature/group-ledger-account-detail` (created off `dev` at the user's request) — **not merged anywhere**.
-- **T-175 implemented** (ticket added to `docs/TICKETS.md`, CHANGELOG `[Unreleased] Added` entry, no version bump yet — MINOR v2.5.0 at release):
+- **T-180 implemented** (ticket added to `docs/TICKETS.md`, CHANGELOG `[Unreleased] Added` entry, no version bump yet — MINOR v2.5.0 at release):
   - New pure `src/presentation/utils/groupLedgerLegs.ts` + 7 unit tests. It uses the domain `balanceEffects()` as the single definition of two-sided movements (`transfer` + all six loan types) and emits two legs when both accounts are in the group. For every entry it returns the full `source → destination` route, including an outside account and a `(deleted account)` fallback.
   - `GroupLedgerScreen.tsx`: removed the old per-type `resolveAccountDisplay` and the three group-direction callbacks; `memberLedgerDelta()` now drives the shared balance walk, and `legsOf()` expands to rows only at render/PDF time. Search, sort, pagination and totals remain transaction-level. Descending order reverses transactions rather than the flat row list, so a pair still reads debit-then-credit. Empty money cells are `''` so `LedgerTable` draws its own dash (a dash string used to pick up a stray `BDT` label).
   - `LedgerTable.tsx` + CSS: opt-in `showAccount` prop, `showAccountCol = showAccount || !showBalance`, and a 7-track desktop grid for the group only. The other five callers keep their exact column set.
@@ -3394,7 +3439,7 @@ typecheck / full `eslint src --max-warnings 0` / vitest 31 / build pass on every
 - senior-frontend, ui-ux-pro-max, code-reviewer
 
 ### Status
-- On `feature/group-ledger-account-detail`, one commit (`feat(groups): show account route and both sides of internal movements (T-175)`; 11 files, +309/−112) — see `git log -1` for the hash. `detect_changes(scope: all)`: 9 changed files, risk LOW, no affected processes. Not pushed, not merged to `dev` or `master`.
+- On `feature/group-ledger-account-detail`, one commit (`feat(groups): show account route and both sides of internal movements (T-180)`; 11 files, +309/−112) — see `git log -1` for the hash. `detect_changes(scope: all)`: 9 changed files, risk LOW, no affected processes. Not pushed, not merged to `dev` or `master`.
 - Gates green: `typecheck` 0, `lint --max-warnings 0` 0, unit **255/255**, `build` green, **Playwright 37/37** (35 existing + 2 new).
 - Next: commit on the feature branch, then the user's requested `feature → dev → master` sequence. `master` merge needs explicit user confirmation at merge time (§3.8/§3.12); release bump v2.4.4 → v2.5.0 is a single atomic 4-file commit when releasing.
 
@@ -3414,11 +3459,41 @@ typecheck / full `eslint src --max-warnings 0` / vitest 31 / build pass on every
 
 ### Changes
 - **User explicitly approved** the whole sequence: feature → `dev`, `dev` → `master`, version bump, push (§3.8/§3.12 satisfied at this time).
-- `feature/group-ledger-account-detail` squashed into `dev` as one `feat(groups)` commit (REPO_RULES §3.4), closing T-175 and BUG-62.
+- `feature/group-ledger-account-detail` squashed into `dev` as one `feat(groups)` commit (REPO_RULES §3.4), closing T-180 and BUG-62.
 - **MINOR bump 2.4.4 → 2.5.0** (VERSIONING §2 → §3, `feat:` wins): atomic commit touching `package.json:4`, `README.md` badge, `CHANGELOG.md` (`[Unreleased]` → `[2.5.0] - 2026-11-25`, fresh placeholder on top), `whatsNew.ts` (newest-first, plain English), `AGENTS.md` §5 latest + branch map.
 - No session-log version bump (VERSIONING §3.4).
 
 ### Status
 - Full gates re-run on the final release tree: `typecheck` 0, `lint --max-warnings 0` 0, unit **257/257**, `build` green, **Playwright 37/37**.
 - `master` release merge + annotated `v2.5.0` tag + push to follow in this session.
+
+## Session 2026-12-03 11:25 — inline money calculator (T-182)
+
+### Changes
+- **T-182 implemented** on the new branch `feature/amount-calculator` (off `dev`, NOT merged anywhere). User approved the feature and clarified risk factors in plain English before the go-ahead; scope is **money fields only** — settings `LimitsFields` deliberately untouched.
+- New pure `src/core/domain/calculator.ts`: `=...` expressions with `+ - * /`, brackets, decimals and normal precedence, parsed by hand (no `eval`). Returns `null` for incomplete/malformed/divide-by-zero input; results rounded to 2 decimals. Ordinary number typing still delegates to the unchanged `sanitizeAmountInput`.
+- **Shared `parseAmountInput` was NOT modified** (GitNexus impact: HIGH, 8 callers, 2 submit processes). Instead `resolveAmountInput()` feeds a resolved numeric string to every save path: wizard submit/edits, Add Account, Other Ledger entry + both opening balances, Setup starting balance.
+- New `useAmountCalculator` hook (500ms debounce via `CALCULATION_DELAY_MS`, non-destructive preview, blur/Enter commit) and `CalculationHint` component + token-only CSS module (`= 10` chip / "Finish the calculation"). The field keeps the expression while previewing, so typing `+` continues `=5+4+1+`; `inputMode` switches to text in expression mode for phone keyboards.
+- Wizard `displayAmount` bypasses grouping in expression mode (otherwise `5+4+1` became `NaN` on screen). New `e2e/calculator.spec.ts`: preview after pause, continuation, invalid expressions never commit, actual saved amount, and a 390px no-overflow guard.
+- Docs: T-182 added to `docs/TICKETS.md`; `CHANGELOG [Unreleased] Added` entry; no version bump yet (MINOR 2.10.0 at release).
+- **GitNexus:** impact run before editing (`parseAmountInput` HIGH → left untouched; all other touched symbols LOW; ambiguous `SetupWizard` match confirmed by text search to one route import). `detect_changes --scope all`: 12 files, 8 symbols, risk LOW, 0 affected processes.
+
+### Skill(s) Used
+- senior-frontend
+
+### Status
+- On `feature/amount-calculator`, one feature commit pending. Gates green: `typecheck` 0, `lint --max-warnings 0` 0, `build` green, unit **299/299**, Playwright **52/52** (48 existing + 4 new, including the phone guard).
+- Next: commit on the feature branch. Merge to `dev` and any release/MINOR bump need explicit user confirmation (§3.8/§3.12); no `master` merge without approval.
+
+## Session 2026-12-03 11:32 — release v2.10.0
+
+### Changes
+- **User explicitly approved** the full sequence: feature → `dev` → `master` → version bump (§3.8/§3.12 satisfied at this time).
+- `feature/amount-calculator` squashed into `dev` as one `feat(amount)` commit (`7364141`), closing T-182.
+- **MINOR bump 2.9.0 → 2.10.0** (VERSIONING §2 → §3, `feat:` wins): atomic commit touching `package.json:4` and the README badge, `CHANGELOG.md` (`[Unreleased]` → `[2.10.0] - 2026-12-03`, fresh placeholder on top), `whatsNew.ts` (newest-first, plain English), `AGENTS.md` §5 latest + branch map.
+- No session-log version bump (VERSIONING §3.4).
+
+### Status
+- Full gates on the final release tree: `typecheck` 0, `lint --max-warnings 0` 0, `build` green, unit **299/299**, Playwright **52/52**.
+- `master` release merge, annotated `v2.10.0` tag and push follow in this session.
 

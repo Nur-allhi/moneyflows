@@ -1,6 +1,8 @@
 import { DatePicker } from '../../../components/ui/date-picker';
 import { AlertTriangle } from 'lucide-react';
 import { FormTextarea } from '../../components';
+import { CalculationHint } from '../../components/CalculationHint';
+import { useAmountCalculator } from '../../hooks/useAmountCalculator';
 import { useReplay } from '../../hooks/useReplay';
 import styles from '../TransactionFormModal.module.css';
 import type { Account } from '../../../core/domain/Account';
@@ -11,7 +13,7 @@ interface Props {
   setLoanAction: (v: 'lend' | 'repay') => void;
   rawAmount: string;
   displayAmount: string;
-  onAmountChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onAmountChange: (value: string) => void;
   onAmountKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => void;
   currency: string;
   errors: Record<string, string>;
@@ -58,6 +60,7 @@ export function FormFields(props: Props & {
   const [sourceKey, replaySource] = useReplay();
   const [destKey, replayDest] = useReplay();
   const [tagKey, replayTag] = useReplay();
+  const amountCalc = useAmountCalculator({ value: displayAmount, onChange: onAmountChange });
   const renderAccountValue = (id: string) => {
     const account = accounts.find((x) => x.id === id);
     return (
@@ -78,8 +81,9 @@ export function FormFields(props: Props & {
       )}
       <div className={`${styles.amountRow} ${errors.amount ? styles.fieldError : ''}`}>
         <span className={styles.amountCurrency}>{currency}</span>
-        <input className={styles.amountInput} type="text" inputMode="decimal" enterKeyHint="next" placeholder="0" value={displayAmount} onChange={onAmountChange} onKeyDown={onAmountKeyDown} />
+        <input className={styles.amountInput} type="text" inputMode={amountCalc.expression ? 'text' : 'decimal'} enterKeyHint="next" placeholder="0" value={displayAmount} onChange={(e) => amountCalc.handleChange(e.target.value)} onBlur={amountCalc.handleBlur} onKeyDown={(e) => { if (e.key === 'Enter') amountCalc.commit(); onAmountKeyDown(e); }} />
       </div>
+      {amountCalc.expression && <CalculationHint preview={amountCalc.preview} invalid={amountCalc.invalid} />}
       {errors.amount && <span className={styles.errorText}>{errors.amount}</span>}
       {insufficientWarning && (
         <div className={styles.insufficientWarning}>

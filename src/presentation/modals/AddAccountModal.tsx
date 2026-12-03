@@ -8,6 +8,7 @@ import { Account } from '../../core/domain/Account';
 import { Transaction } from '../../core/domain/Transaction';
 import type { AccountType } from '../../core/domain/Account';
 import { ACCOUNT_TYPE_OPTIONS } from '../constants/labels';
+import { resolveAmountInput } from '../../core/domain/calculator';
 
 interface AddAccountModalProps {
   memberId: string;
@@ -22,6 +23,7 @@ export function AddAccountModal({ memberId, onClose }: AddAccountModalProps) {
   const [type, setType] = useState<AccountType>('bank');
   const [balance, setBalance] = useState('');
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
+  const openingBalance = resolveAmountInput(balance);
 
   const handleSave = async () => {
     if (!name.trim()) return;
@@ -29,9 +31,9 @@ export function AddAccountModal({ memberId, onClose }: AddAccountModalProps) {
       uuidv4(), memberId, name.trim(), type, 0,
     );
     await saveAccount(account);
-    if (balance && parseFloat(balance) > 0) {
+    if (openingBalance && parseFloat(openingBalance) > 0) {
       const tx = new Transaction(
-        uuidv4(), 'income', 'Opening Balance', parseFloat(balance),
+        uuidv4(), 'income', 'Opening Balance', parseFloat(openingBalance),
         memberId, date, undefined, account.id, undefined, undefined,
         { isOpeningBalance: true },
       );
@@ -50,7 +52,7 @@ export function AddAccountModal({ memberId, onClose }: AddAccountModalProps) {
         ))}
       </FormSelect>
       <AmountInput label="Initial Balance (optional)" value={balance} onChange={setBalance} placeholder="0" />
-      {balance && parseFloat(balance) > 0 && (
+      {openingBalance && parseFloat(openingBalance) > 0 && (
         <FormField label="Opening Date">
           <DatePicker value={date} onChange={setDate} />
         </FormField>

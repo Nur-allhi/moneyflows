@@ -132,7 +132,7 @@ export function GroupLedgerScreen() {
     [accounts, accountSet],
   );
 
-  // T-175: one place turns a transaction into the displayed row(s). A movement
+  // T-180: one place turns a transaction into the displayed row(s). A movement
   // between two group accounts becomes a debit leg and a credit leg; both keep
   // the transaction id, so either row opens the same detail.
   const legsOf = useCallback(

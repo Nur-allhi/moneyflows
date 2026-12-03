@@ -79,7 +79,7 @@ async function buildTiny(schema: string, now: string, extraDbbTransactions = 0, 
   const cp = id('acc');
   db.run(`INSERT INTO accounts (id,member_id,name,type,balance,created_at,updated_at) VALUES ($1,NULL,'Rafiq','counterparty',0,$2,$2)`, { $1: cp, $2: now });
 
-  // T-175: DBBL and Cash are both in this group, so the seeded "ATM Cash"
+  // T-180: DBBL and Cash are both in this group, so the seeded "ATM Cash"
   // transfer between them is internal to it — the case the ledger now shows
   // as two rows (one out of DBBL, one into Cash).
   const group = id('grp');
