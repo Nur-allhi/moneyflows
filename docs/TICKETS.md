@@ -593,6 +593,17 @@ Branch `google_signin_backup`. Sequential tickets, one commit each. All UI passe
 4. `feat:` → MINOR bump at release per `VERSIONING.md` §2→§3.
 **Acceptance:** `=5+4+1` previews `= 10` after a pause, typing `+` continues the expression, and blur/Enter commits `10` which is the number actually saved; `=8/0` and `=5+` never produce a value; ordinary number typing is unchanged; full gates green (typecheck, lint 0 warnings, build, unit, Playwright, `detect_changes`).
 
+### T-183 - Full-journey behavioral e2e flows
+**Skill:** `code-reviewer`
+**Effort:** M
+**File(s):** new e2e spec(s) under `e2e/flows/`; `docs/TICKETS.md`, `session_log.md`. No app code unless a journey exposes a defect.
+**Content:**
+1. Four complete user journeys from a clean seeded database: (a) inline calculator `=5+4+1` → save an expense → account ledger balance and PDF agree with the committed `10`; (b) edit a transaction's amount → confirm the balance updates → delete → confirm it reverses → restore from Recycle Bin → confirm the original balance returns; (c) transfer between two accounts → both account balances show the correct out/in legs and the family total is unchanged; (d) create a restore point → change data → restore the older point → the old data comes back.
+2. Reuse the existing tiny-DB fixture and the suite's dedicated port 3001 / single worker; keep the seed byte-identical for all other specs (opt-in flags only).
+3. If a journey exposes a real defect, log it in `docs/BUGS.md` first (§3.11), then ask the user for the fix approach (§3.10) — do not fix in the same breath.
+4. Test-only work: no version bump; run the full Playwright suite plus typecheck/lint/build and `detect_changes` before committing.
+**Acceptance:** the four journeys pass on a cold seeded app and assert real stored values (balances, restored rows, PDF text), the full existing suite stays green, and no app behaviour or version changed.
+
 ## Following Phase
 Candidates after cleanup: Other Ledgers V2 (dual-post, already spec'd), Supabase sync groundwork, budgets/goals expansion, CSV export.
 

@@ -7,7 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-Placeholder
+### Added
+- Four full-journey browser tests (T-183) that follow complete tasks instead of checking that pages open: a calculator result saved as a transaction and carried into the ledger and PDF; edit → delete → restore with balances checked after each step; a transfer between two accounts; and recovering from an automatic restore point. No app behaviour changed.
 
 ## [2.10.0] - 2026-12-03
 
