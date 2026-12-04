@@ -3513,3 +3513,17 @@ typecheck / full `eslint src --max-warnings 0` / vitest 31 / build pass on every
 - On `feature/behavioral-e2e-flows`, one test/docs commit pending. Gates green: `typecheck` 0, `lint --max-warnings 0` 0, `build` green, unit **299/299**, Playwright **56/56** (52 existing + 4 new, 4.4m). `master` untouched at v2.10.0.
 - **Next up:** user approval to squash-merge this branch into `dev`; the other three candidates (accessibility checks, dependency/bundle hygiene, S-5 search benchmark) remain unstarted.
 
+## Session 2026-12-04 20:00 — merge T-183 into dev
+
+### Changes
+- User explicitly approved the merge (§3.12) after the summary: `feature/behavioral-e2e-flows` → `dev`, closing T-183, with TICKETS/CHANGELOG/session-log docs updates included. No `master` merge was requested or performed; no version bump (test-only).
+- Squash-merged into `dev` as **`40c9029`** (REPO_RULES §3.4), pushed. `AGENTS.md` §5 latest/branch map updated in the same merge, with a small follow-up docs commit recording the hash.
+- Pre-merge `detect_changes --scope compare --base-ref master`: no graph changes; gates unchanged from the feature result (typecheck 0, lint 0 warnings, build green, unit 299/299, Playwright 56/56).
+
+### Skill(s) Used
+- gitnexus (merge protocol), code-reviewer (pre-merge checklist)
+
+### Status
+- `dev` = `40c9029`, one test-only commit ahead of `master` (v2.10.0, untouched). `feature/behavioral-e2e-flows` kept on the remote. No open bugs.
+- **Next up:** if a release is wanted, that needs a separate approval for the version bump + `dev → master`; otherwise choose the next candidate — accessibility checks, dependency/bundle hygiene, or S-5 search benchmark.
+
