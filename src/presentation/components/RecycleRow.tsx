@@ -50,10 +50,10 @@ export function RecycleRow({
       <span className={styles.amount} style={{ '--amount-color': amountColor ?? 'var(--color-text)' } as React.CSSProperties}>{amount}</span>
       <span className={styles.date}>{date}</span>
       <div className={styles.actions}>
-        <button className={`${styles.actionBtn} ${styles.restore} ${restoreKey > 0 ? 'anim-nudge' : ''}`} onClick={() => { replayRestore(); onRestore?.(); }} title="Restore" aria-label="Restore">
+        <button className={`${styles.actionBtn} ${styles.restore} ${restoreKey > 0 ? 'anim-nudge' : ''}`} onClick={() => { replayRestore(); onRestore?.(); }} title="Restore" aria-label={`Restore ${name}`}>
           <span className="anim-target" key={restoreKey}>{'\u21A9'}</span>
         </button>
-        <button className={`${styles.actionBtn} ${styles.delete} ${deleteKey > 0 ? 'anim-pop' : ''}`} onClick={() => { replayDelete(); onDelete?.(); }} title="Delete permanently" aria-label="Delete permanently">
+        <button className={`${styles.actionBtn} ${styles.delete} ${deleteKey > 0 ? 'anim-pop' : ''}`} onClick={() => { replayDelete(); onDelete?.(); }} title="Delete permanently" aria-label={`Delete permanently ${name}`}>
           <span className="anim-target" key={deleteKey}><TrashIcon /></span>
         </button>
       </div>

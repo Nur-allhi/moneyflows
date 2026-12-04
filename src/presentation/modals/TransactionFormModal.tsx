@@ -207,10 +207,19 @@ export function TransactionFormModal({
     }
   };
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     setClosing(true);
     setTimeout(() => onClose(), 300);
-  };
+  }, [onClose]);
+
+  // BUG-66: the wizard is a dialog, so Escape must dismiss it like every other overlay.
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') handleClose();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [handleClose]);
 
   const { handleSubmit, handleCreateCp } = useTxSubmit({
     tab, rawAmount: resolveAmountInput(rawAmount), description, source, destination, loanAction, selectedBorrowerId, date, tagName,

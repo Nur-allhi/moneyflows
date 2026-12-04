@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useMemberStore } from '../../../stores/useMemberStore';
 import styles from './MemberPicker.module.css';
 
@@ -18,6 +18,13 @@ export function MemberPicker({ value, onChange }: MemberPickerProps) {
   const internalMembers = members.filter((m) => !m.isExternal);
   const [open, setOpen] = useState(false);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [open]);
+
   const selectedName = value
     ? (internalMembers.find((m) => m.id === value)?.name ?? 'Auto-detect')
     : 'Auto-detect';
@@ -29,13 +36,13 @@ export function MemberPicker({ value, onChange }: MemberPickerProps) {
 
   return (
     <>
-      <button type="button" className={styles.trigger} onClick={() => setOpen(true)}>
+      <button type="button" className={styles.trigger} onClick={() => setOpen(true)} aria-label="Primary member" aria-haspopup="dialog" aria-expanded={open}>
         <span className={styles.value}>{selectedName}</span>
         <span className={styles.arrow} aria-hidden="true">▾</span>
       </button>
       {open && (
         <div className={styles.overlay} onClick={() => setOpen(false)}>
-          <div className={styles.modal} onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Primary member">
+          <div className={styles.modal} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Primary member">
             <div className={styles.header}>
               <span className={styles.title}>Primary Member</span>
               <button className={styles.close} onClick={() => setOpen(false)} aria-label="Close">✕</button>

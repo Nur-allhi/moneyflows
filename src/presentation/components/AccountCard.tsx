@@ -34,6 +34,7 @@ export function AccountCard({
       className={`${styles.card} ${selected ? styles.selected : ''} ${className}`}
       style={{ '--card-bg': gradient } as React.CSSProperties}
       onClick={onClick}
+      onKeyDown={onClick ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); } } : undefined}
       role={onClick ? 'button' : undefined}
       tabIndex={onClick ? 0 : undefined}
       aria-label={`${name} — ${balance} ${currency ?? ''}`}

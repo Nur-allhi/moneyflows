@@ -66,7 +66,7 @@ export function WhereMoneyIsPanel({ filteredAccountsByMember, memberById, intern
     const total = formatAmountParts(totalBalance, locale, currency);
     return (
       <div key={mid} className={styles.memberGroup}>
-        <div className={styles.memberHead} onClick={() => toggleMember(mid)} role="button" tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && toggleMember(mid)}>
+        <div className={styles.memberHead} onClick={() => toggleMember(mid)} role="button" tabIndex={0} aria-expanded={expanded} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleMember(mid); } }}>
           <div className={styles.miniAvatar} style={{ '--member-gradient': grad } as CSSProperties}>{initial}</div>
           <span className={styles.mname}><Highlight text={mName} query={searchQuery} /></span>
           <span className={styles.memberTotal}>{total.amount}<span className={styles.currencyLabel}>{total.currency}</span></span>
@@ -75,7 +75,7 @@ export function WhereMoneyIsPanel({ filteredAccountsByMember, memberById, intern
         {expanded && <div className={`${styles.memberAccounts} ${closingMembers.has(mid) ? styles.closingAccounts : ''}`}>{accts.map((acct) => {
           const balance = formatAmountParts(acct.balance, locale, currency);
           return (
-            <div key={acct.id} className={styles.acctRow} onClick={(e) => { e.stopPropagation(); window.location.hash = `#/member/${mid}?account=${acct.id}`; }}>
+            <div key={acct.id} className={styles.acctRow} role="button" tabIndex={0} onClick={(e) => { e.stopPropagation(); window.location.hash = `#/member/${mid}?account=${acct.id}`; }} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.location.hash = `#/member/${mid}?account=${acct.id}`; } }}>
               <span className={styles.acctTypeIcon} style={{ '--icon-accent': ACCOUNT_TYPE_ACCENT[acct.type] } as CSSProperties}>{TYPE_ICON_MAP[acct.type]}</span>
               <span className={styles.acctName}><Highlight text={acct.name} query={searchQuery} /></span>
               <span className={styles.acctBalance}>{balance.amount}<span className={styles.currencyLabel}>{balance.currency}</span></span>
@@ -94,7 +94,7 @@ export function RecentTxsPanel({ filteredRecentTxs, remaining, onLoadMore, searc
     const { amount: fmtAmt, currency: fmtCur } = formatAmountParts(tx.amount, locale, currency);
     const incoming = tx.type === 'income' || tx.type === 'loan_repayment' || tx.type === 'repay';
     return (
-      <div key={tx.id} className={styles.txRow} onClick={() => useModalStore.getState().open('transaction-detail', { transaction: tx })}>
+      <div key={tx.id} className={styles.txRow} role="button" tabIndex={0} onClick={() => useModalStore.getState().open('transaction-detail', { transaction: tx })} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); useModalStore.getState().open('transaction-detail', { transaction: tx }); } }}>
         <span className={styles.txType} data-type={tx.type}><span className={styles.txDay}>{new Date(tx.date).getDate()}</span><span className={styles.txMonth}>{MONTHS[new Date(tx.date).getMonth()]}</span></span>
         <span className={styles.txDate}>{shortDate(tx.date, locale)}</span>
         <span className={styles.txDesc}><Highlight text={tx.description} query={searchQuery} /></span>
@@ -114,7 +114,7 @@ export function ActiveLoansPanel({ filteredActiveLoanStacks, searchQuery, locale
     const isSettled = stack.isSettled ?? stack.loans.every((l) => l.status !== 'active');
     const outstanding = formatAmountParts(stack.totalOutstanding, locale, currency);
     return (
-      <div key={stack.debtorId} className={styles.loanRow} onClick={() => navigate(`/loans/${stack.debtorId}`)}>
+      <div key={stack.debtorId} className={styles.loanRow} role="button" tabIndex={0} onClick={() => navigate(`/loans/${stack.debtorId}`)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate(`/loans/${stack.debtorId}`); } }}>
         <div className={styles.loanTop}><span className={styles.loanDebtor}><span className={styles.loanDebtorName}><Highlight text={stack.debtorName} query={searchQuery} /></span><span className={styles.loanBadges}>{isSettled && <span className={`${styles.badge} ${styles.badgeSettled}`}>Settled</span>}{!isSettled && stack.settledCount > 0 && <span className={`${styles.badge} ${styles.badgePartial}`}>Partial</span>}</span></span><span className={styles.loanAmount}>{outstanding.amount}<span className={styles.loanCurrency}>{outstanding.currency}</span></span></div>
         <div className={styles.loanBarWrap}><div className={styles.loanBarFill} style={{ '--progress-width': `${Math.min(pct, 100)}%` } as CSSProperties} /></div>
         <div className={styles.loanMeta}><span>{pct >= 100 ? 'Fully recovered' : `${Math.round(pct)}% recovered`}</span><span>{formatAmount(stack.totalOutstanding, locale, currency)} remaining</span></div>

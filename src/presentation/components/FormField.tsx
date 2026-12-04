@@ -29,7 +29,7 @@ interface FormInputProps extends InputHTMLAttributes<HTMLInputElement> {
 export function FormInput({ label, error, className = '', ...inputProps }: FormInputProps) {
   return (
     <FormField label={label} error={error} className={className}>
-      <input className={styles.input} {...inputProps} />
+      <input className={styles.input} aria-label={inputProps.placeholder ? `${label} ${inputProps.placeholder}` : label} {...inputProps} />
     </FormField>
   );
 }
@@ -42,7 +42,7 @@ interface FormTextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> 
 export function FormTextarea({ label, error, className = '', ...textareaProps }: FormTextareaProps) {
   return (
     <FormField label={label} error={error} className={className}>
-      <textarea className={`${styles.input} ${styles.textarea}`} {...textareaProps} />
+      <textarea className={`${styles.input} ${styles.textarea}`} aria-label={textareaProps.placeholder ? `${label} ${textareaProps.placeholder}` : label} {...textareaProps} />
     </FormField>
   );
 }
@@ -56,7 +56,7 @@ export function FormSelect({ label, error, className = '', children, ...selectPr
   return (
     <FormField label={label} error={error} className={className}>
       <div className={styles.selectWrapper}>
-        <select className={`${styles.input}`} {...selectProps}>
+        <select className={`${styles.input}`} aria-label={label} {...selectProps}>
           {children}
         </select>
       </div>
@@ -86,6 +86,7 @@ export function AmountInput({ label, value, onChange, placeholder = '0.00', erro
           type="text"
           inputMode={calc.expression ? 'text' : 'decimal'}
           placeholder={placeholder}
+          aria-label={placeholder ? `${label} ${placeholder}` : label}
           value={current}
           onChange={(e) => calc.handleChange(e.target.value)}
           onBlur={calc.handleBlur}

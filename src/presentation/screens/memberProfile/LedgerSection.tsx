@@ -259,7 +259,7 @@ export function LedgerSection(props: Props) {
         <div className={`${styles.filterTray}`}>
           <div className={styles.filterPills}>
             {(['all', 'income', 'expense', 'loan'] as const).map((f) => (
-              <button key={f} className={`${styles.filterPill} ${ledgerFilter === f ? styles.filterPillActive : ''} ${mPillPicked === f && mPillKey > 0 ? 'anim-pop' : ''}`} onClick={() => { replayMPill(); setMPillPicked(f); setLedgerFilter(f); }}><span className="anim-target" key={`${f}-${mPillPicked === f ? mPillKey : 0}`}>{f === 'all' ? 'All' : f.charAt(0).toUpperCase() + f.slice(1)}</span></button>
+              <button key={f} aria-pressed={ledgerFilter === f} className={`${styles.filterPill} ${ledgerFilter === f ? styles.filterPillActive : ''} ${mPillPicked === f && mPillKey > 0 ? 'anim-pop' : ''}`} onClick={() => { replayMPill(); setMPillPicked(f); setLedgerFilter(f); }}><span className="anim-target" key={`${f}-${mPillPicked === f ? mPillKey : 0}`}>{f === 'all' ? 'All' : f.charAt(0).toUpperCase() + f.slice(1)}</span></button>
             ))}
           </div>
           <div className={styles.filterPills} role="group" aria-label="Sort order">
@@ -282,7 +282,7 @@ export function LedgerSection(props: Props) {
           const isCredit = tx.type === 'income' || tx.type === 'loan_repayment' || tx.type === 'repay';
           const { amount: fmtAmt, currency: fmtCur } = formatAmountParts(tx.amount, locale, currency);
           return (
-            <div key={tx.id} className={`${styles.txRow} ${tx.id === focusedRowId ? 'anim-focus-row' : ''}`} data-tx-id={tx.id} onClick={() => useModalStore.getState().open('transaction-detail', { transaction: tx })}>
+            <div key={tx.id} className={`${styles.txRow} ${tx.id === focusedRowId ? 'anim-focus-row' : ''}`} data-tx-id={tx.id} role="button" tabIndex={0} onClick={() => useModalStore.getState().open('transaction-detail', { transaction: tx })} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); useModalStore.getState().open('transaction-detail', { transaction: tx }); } }}>
               <span className={styles.txType} data-type={tx.type}><span className={styles.txDay}>{new Date(tx.date).getDate()}</span><span className={styles.txMonth}>{MONTHS[new Date(tx.date).getMonth() ?? 0] ?? ''}</span></span>
               <span className={styles.txDesc}><Highlight text={tx.description} query={ledgerQuery} /><TagChips tags={transactionTags(tx)} /></span>
               <span className={styles.txAmount}><span className={`${styles.txArrow} ${isCredit ? styles.txArrowIn : styles.txArrowOut}`}>{isCredit ? <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 10V2M2 6l4-4 4 4" /></svg> : <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 2v8M2 6l4 4 4-4" /></svg>}</span>{fmtAmt}<small className={styles.txCurrency}>{fmtCur}</small></span>

@@ -146,6 +146,7 @@ export function RecycleBin() {
               <button
                 key={key}
                 className={`${styles.tabBtn} ${isActive ? styles.tabActive : ''} ${tabPicked === key && tabKey > 0 ? 'anim-pop' : ''}`}
+                aria-pressed={isActive}
                 onClick={() => { replayTab(); setTabPicked(key); setActiveTab(key); }}
               >
                 <span className="anim-target" key={`${key}-${tabPicked === key ? tabKey : 0}`}>

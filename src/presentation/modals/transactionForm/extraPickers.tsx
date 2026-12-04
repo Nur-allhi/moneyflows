@@ -17,7 +17,7 @@ export function TagPicker({ show, onClose, setTagName, newTagName, setNewTagName
       <div className={styles.pickerModal} onClick={(e) => e.stopPropagation()}>
         <div className={styles.pickerHeader}>
           <span className={styles.pickerTitle}>Select tag</span>
-          <button className={`${styles.pickerClose} ${closeKey > 0 ? 'anim-twist' : ''}`} onClick={() => { replayClose(); onClose(); }}>
+          <button className={`${styles.pickerClose} ${closeKey > 0 ? 'anim-twist' : ''}`} onClick={() => { replayClose(); onClose(); }} aria-label="Close">
             <svg key={closeKey} width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
           </button>
         </div>
@@ -47,7 +47,7 @@ export function CreatePersonModal({ show, onClose, newCpName, setNewCpName, onCr
       <div className={styles.pickerModal} onClick={(e) => e.stopPropagation()}>
         <div className={styles.pickerHeader}>
           <span className={styles.pickerTitle}>Create New Person</span>
-          <button className={`${styles.pickerClose} ${closeKey > 0 ? 'anim-twist' : ''}`} onClick={() => { replayClose(); onClose(); }}><svg key={closeKey} width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg></button>
+          <button className={`${styles.pickerClose} ${closeKey > 0 ? 'anim-twist' : ''}`} onClick={() => { replayClose(); onClose(); }} aria-label="Close"><svg key={closeKey} width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg></button>
         </div>
         <div className={styles.pickerBody}>
           <div className={styles.createCpBody}>

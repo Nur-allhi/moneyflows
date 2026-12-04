@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Four full-journey browser tests (T-183) that follow complete tasks instead of checking that pages open: a calculator result saved as a transaction and carried into the ledger and PDF; edit → delete → restore with balances checked after each step; a transfer between two accounts; and recovering from an automatic restore point. No app behaviour changed.
+- A small browser guard for the keyboard and labelling basics (T-184 batch A): the wizard is a named dialog, Enter activates the focused control, ledger rows and disclosures work from the keyboard, and settings/fields/buttons have accessible names.
+
+### Fixed
+- **Keyboard and label accessibility pass (T-184, BUG-66/67/69/70/71/72/73/74)** — the transaction wizard is now a proper dialog that closes with Escape; Enter no longer submits instead of activating a button or tab (and tabs support Left/Right arrows); form fields, icon-only buttons and settings inputs have accessible names; ledger rows, account cards, dashboard rows and disclosure toggles can be operated with Enter or Space; recycle-bin actions name the item and state is reported with ARIA. No money behaviour changed. Remaining findings (focus trapping, 44px touch targets, contrast and reduced-motion guards) stay open for a later batch.
 
 ## [2.10.0] - 2026-12-03
 

@@ -305,6 +305,9 @@ export function Header({
         <input
           ref={inputRef}
           className={styles.searchInput}
+          role="combobox"
+          aria-expanded={dropOpen}
+          aria-autocomplete="list"
           placeholder="Search anything..."
           value={query}
           onFocus={() => setDropOpen(true)}

@@ -29,6 +29,7 @@ export function LimitsFields({
         <input
           className={cx.inputField}
           type="number"
+          aria-label="Description Max Length"
           min={DESCRIPTION_MAX_LENGTH_MIN}
           max={DESCRIPTION_MAX_LENGTH_MAX}
           value={descriptionMaxLength}
@@ -40,6 +41,7 @@ export function LimitsFields({
         <input
           className={cx.inputField}
           type="number"
+          aria-label="Dashboard Transaction Limit"
           min={DASHBOARD_TX_LIMIT_MIN}
           max={DASHBOARD_TX_LIMIT_MAX}
           value={dashboardTxLimit}

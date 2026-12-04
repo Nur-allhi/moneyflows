@@ -57,10 +57,11 @@ export function DatePicker({ value, onChange, className }: DatePickerProps) {
             onClick={(e) => e.stopPropagation()}
             className="placeholder:text-muted-foreground"
             placeholder="YYYY-MM-DD"
+            aria-label="Date YYYY-MM-DD"
             autoComplete="off"
             spellCheck={false}
           />
-          <Button variant="ghost" size="icon" className="shrink-0 border-0 bg-transparent hover:bg-transparent">
+          <Button variant="ghost" size="icon" aria-label="Choose date" className="shrink-0 border-0 bg-transparent hover:bg-transparent">
             <CalendarIcon className="size-4" />
           </Button>
         </div>
