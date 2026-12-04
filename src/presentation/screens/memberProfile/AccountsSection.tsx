@@ -34,7 +34,7 @@ export function AccountsSection({ memberAccounts, selectedAccountId, accountsOpe
   if (isDesktop) {
     return (
       <div className={styles.accountsDropdown} ref={dropdownRef}>
-        <div className={styles.accountsDropdownHeader} onClick={() => setAccountsOpen(!accountsOpen)} role="button" tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && setAccountsOpen(!accountsOpen)}>
+        <div className={styles.accountsDropdownHeader} onClick={() => setAccountsOpen(!accountsOpen)} role="button" tabIndex={0} aria-expanded={accountsOpen} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setAccountsOpen(!accountsOpen); } }}>
           <h2>Linked Accounts <span className={styles.acctCount}>{memberAccounts.length}</span></h2>
           <svg className={`${styles.accountsChevron} ${accountsOpen ? styles.chevronOpen : ''}`} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
         </div>
@@ -68,7 +68,7 @@ export function AccountsSection({ memberAccounts, selectedAccountId, accountsOpe
     );
   }
   return (
-    <div className={styles.mobileLinkedAccounts} onClick={() => useModalStore.getState().open('select-account', { memberId, selectedAccountId, onSelect: onSelectAccount })} role="button" tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && useModalStore.getState().open('select-account', { memberId, selectedAccountId, onSelect: onSelectAccount })}>
+    <div className={styles.mobileLinkedAccounts} onClick={() => useModalStore.getState().open('select-account', { memberId, selectedAccountId, onSelect: onSelectAccount })} role="button" tabIndex={0} aria-label="Linked Accounts" onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); useModalStore.getState().open('select-account', { memberId, selectedAccountId, onSelect: onSelectAccount }); } }}>
       <div className={styles.linkedAccountsLabel}><span>Linked Accounts</span><span className={styles.linkedAcctCount}>{memberAccounts.length}</span></div>
       <svg className={styles.linkedChevron} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="14" height="14"><path d="M6 4l4 4-4 4" /></svg>
     </div>

@@ -44,7 +44,8 @@ export function SelectAccountModal({ memberId, selectedAccountId, onSelect, onCl
             transition: 'all 0.15s',
           }}
           onClick={() => { onSelect(null); onClose(); }}
-          onKeyDown={(e) => { if (e.key === 'Enter') { onSelect(null); onClose(); } }}
+          aria-pressed={selectedAccountId === null}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(null); onClose(); } }}
         >
           All Accounts
         </div>

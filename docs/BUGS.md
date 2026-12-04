@@ -26,6 +26,128 @@ Living queue of known issues. Maintained per the BUG TRACKING PROTOCOL (AGENTS.m
 
 ---
 
+## BUG-68: Shared Modal and BottomSheet do not trap or restore focus
+- **Status:** open
+- **Severity:** high
+- **Found:** 2026-12-04 (during: T-184 runtime + code audit)
+- **Location:** `src/presentation/components/Modal.tsx:36-75`, `BottomSheet.tsx:14-40`
+- **Description:** After opening an overlay, repeated Tab moves focus into the page behind it; 15/15 Tab presses left the open wizard overlay. Closing can leave focus on a detached element. Expected: focus starts inside, stays inside until closed, then returns to the trigger.
+- **Root Cause:** Components declare `role="dialog"`/`aria-modal` but implement no focus trap, initial focus, or focus restore.
+- **Fix Approach:** (not yet agreed — see §3.10)
+- **Resolved:**
+
+## BUG-75: Several phone controls are smaller than a 44x44 touch target
+- **Status:** open
+- **Severity:** medium
+- **Found:** 2026-12-04 (during: T-184 runtime audit at 390px)
+- **Location:** `Header.module.css:509-617` (40x40 icons), `Modal.module.css:56-58`, `TransactionFormModal.module.css:61-63,659-693`, `RecycleRow.module.css:88-90`, `MemberProfile.module.css:1090-1493`, `MobileLedger.module.css:37-42`
+- **Description:** Runtime measurement found 40x40 header buttons (Search, Settings, theme, cloud sync); CSS review finds more 22–36px controls. Expected: at least 44x44 (or an equivalent hit area) on phones.
+- **Root Cause:** Fixed icon-button sizes below the touch-target minimum.
+- **Fix Approach:** (not yet agreed — see §3.10)
+- **Resolved:**
+
+## BUG-76: Text contrast below 4.5:1 in the dark dashboard and some accents
+- **Status:** open
+- **Severity:** medium
+- **Found:** 2026-12-04 (during: T-184 runtime contrast measurement)
+- **Location:** `screens/dashboard/sections.tsx` (`.txMonth`), `styles/tokens.css:103-117,147-165`
+- **Description:** The dashboard month labels measure 3.56–3.85:1 in dark mode (oklch 0.6 grey). Static review also flags `--color-text-on-primary` on coral/pink/teal and `--color-primary` used as text on light paper for some accents. Expected: 4.5:1 for normal text in every theme/accent.
+- **Root Cause:** Grey/accent token choices on their actual surfaces.
+- **Fix Approach:** (not yet agreed — see §3.10; accent palette changes may need a product decision)
+- **Resolved:**
+
+## BUG-77: Reduced-motion guards missing from several animated components
+- **Status:** open
+- **Severity:** low
+- **Found:** 2026-12-04 (during: T-184 accessibility audit)
+- **Location:** `Modal.module.css:10-26`, `BottomSheet.module.css:16-34`, `SegmentedTabs.module.css:50-58`, `GlobalSearch.module.css`, `MobileLedger.module.css`, `PageTransition.module.css`, `Dashboard.module.css`, `MemberProfile.module.css`, `SetupWizard.module.css`, `glassmorphism.css`, `App.module.css`
+- **Description:** These CSS files define animations without a `prefers-reduced-motion: reduce` fallback. Expected: motion is disabled or reduced when the OS requests it.
+- **Root Cause:** Guards were added to 13 files but not these.
+- **Fix Approach:** (not yet agreed — see §3.10)
+- **Resolved:**
+
+## BUG-66: Transaction wizard has no dialog semantics or Escape
+- **Status:** fixed
+- **Severity:** high
+- **Found:** 2026-12-04 (during: T-184 accessibility audit)
+- **Location:** `src/presentation/modals/transactionForm/layout.tsx:28-64`, `TransactionFormModal.tsx`, `states.tsx`
+- **Description:** The wizard renders plain `<div>`s: `getByRole('dialog', { name: 'New Transaction' })` finds nothing, Escape does not close it, and background content stays reachable. Expected: a labelled modal dialog that closes on Escape and moves/returns focus.
+- **Root Cause:** No `role="dialog"`, `aria-modal`, `aria-label`, Escape handler, or focus management on the wizard layouts.
+- **Fix Approach:** Dialog role/labels added to the wizard layouts and Escape wired to close; focus trap remains BUG-68.
+- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); pending merge.
+
+## BUG-67: Enter inside the wizard body submits instead of activating the focused control
+- **Status:** fixed
+- **Severity:** high
+- **Found:** 2026-12-04 (during: T-184 accessibility audit)
+- **Location:** `src/presentation/modals/transactionForm/layout.tsx:39,54`
+- **Description:** Any Enter press in the form body calls `handleSubmit()`; focusing the Expense tab and pressing Enter does not switch tabs. Expected: Enter activates the focused control, and only the submit button (or amount field) submits.
+- **Root Cause:** A blanket `onKeyDown` on both layout wrappers intercepts Enter before the target control.
+- **Fix Approach:** Removed the blanket Enter-to-submit handler on both form wrappers; native control activation restored.
+- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); pending merge.
+
+## BUG-69: Form labels are spans with no association to their inputs
+- **Status:** fixed
+- **Severity:** high
+- **Found:** 2026-12-04 (during: T-184 accessibility audit)
+- **Location:** `src/presentation/components/FormField.tsx:14-20`, `TransactionEditModal.tsx:181-199`, `transactionForm/formFields.tsx:99,166`, `components/ui/date-picker.tsx:53-62`
+- **Description:** Visible labels (`Amount`, `Description`, `Date`) are `<span>`s; `getByRole('textbox', { name: 'Description' })` finds nothing and the edit modal's description has no placeholder at all. Placeholders become the only accessible name. Expected: each field has a real label association.
+- **Root Cause:** `FormField` renders the label as a span with no `htmlFor`/`id` and no `aria-label`.
+- **Fix Approach:** FormInput/FormTextarea/FormSelect/AmountInput and the date field now expose aria-label; placeholder text kept in the name so existing locators still work.
+- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); pending merge.
+
+## BUG-70: Ledger rows, account cards and clickable divs are not keyboard-operable
+- **Status:** fixed
+- **Severity:** high
+- **Found:** 2026-12-04 (during: T-184 accessibility audit)
+- **Location:** `src/presentation/components/LedgerTable.tsx:147-153,187-194`, `AccountCard.tsx:33-40`, `screens/dashboard/panels.tsx:78,97,117`, `memberProfile/LedgerSection.tsx:285`
+- **Description:** These rows/cards are `role="button"` with `tabIndex=0` but have no `onKeyDown`, so Enter/Space never opens transaction details; several dashboard rows have no role or tab stop at all. Expected: keyboard users can open the same details a click opens.
+- **Root Cause:** Click-only handlers; keyboard path omitted.
+- **Fix Approach:** Enter/Space handlers added to LedgerTable rows, AccountCard, dashboard tx/account/loan rows and the phone ledger rows.
+- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); pending merge.
+
+## BUG-71: `role="button"` disclosures handle Enter only and lack `aria-expanded`
+- **Status:** fixed
+- **Severity:** medium
+- **Found:** 2026-12-04 (during: T-184 accessibility audit)
+- **Location:** `screens/dashboard/panels.tsx:69`, `memberProfile/AccountsSection.tsx:37,71`, `modals/SelectAccountModal.tsx:31-47`
+- **Description:** Space does nothing on these toggles and assistive tech cannot tell whether they are open. Expected: Enter and Space both toggle, with `aria-expanded` reflecting state.
+- **Root Cause:** `onKeyDown` checks only `Enter`; no ARIA state.
+- **Fix Approach:** Space support plus aria-expanded on disclosures and aria-pressed on the All Accounts option.
+- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); pending merge.
+
+## BUG-72: Icon-only close and date-picker buttons have no accessible name
+- **Status:** fixed
+- **Severity:** medium
+- **Found:** 2026-12-04 (during: T-184 accessibility audit)
+- **Location:** `transactionForm/pickers.tsx:40,146,192`, `extraPickers.tsx:20,50`, `components/ui/date-picker.tsx:63-65`
+- **Description:** Picker close buttons and the calendar trigger are icon-only with no `aria-label`/`title`. Expected: every icon-only control announces its purpose (e.g. "Close", "Choose date").
+- **Root Cause:** Lucide SVG buttons rendered without a name.
+- **Fix Approach:** aria-label="Close" on picker close buttons and "Choose date" on the calendar trigger.
+- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); pending merge.
+
+## BUG-73: Settings fields and Primary Member picker are unnamed or under-specified
+- **Status:** fixed
+- **Severity:** medium
+- **Found:** 2026-12-04 (during: T-184 accessibility audit)
+- **Location:** `settings/sections/MoneyRegionFields.tsx:27-43`, `LimitsFields.tsx:28-47`, `MemberPicker.tsx:32-41`
+- **Description:** Currency/locale inputs are named only by placeholder; the two number inputs have neither label nor placeholder; the Primary Member trigger has no `aria-label`, `aria-haspopup` or `aria-expanded`, and its nested dialog has no `aria-modal`/Escape.
+- **Root Cause:** `<label>` elements are siblings with no `htmlFor`, and the custom picker lacks dialog semantics.
+- **Fix Approach:** aria-label on settings inputs; Primary Member trigger gains aria-label/haspopup/expanded and its dialog gains aria-modal plus Escape.
+- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); pending merge.
+
+## BUG-74: Weak state semantics in Recycle Bin, global search and filter pills
+- **Status:** fixed
+- **Severity:** medium
+- **Found:** 2026-12-04 (during: T-184 accessibility audit)
+- **Location:** `components/RecycleRow.tsx:53,56`, `screens/RecycleBin.tsx:146-157`, `Header.tsx:305-328`, `memberProfile/LedgerSection.tsx:262`, `SegmentedTabs.tsx:21-31`
+- **Description:** Every recycle row's "Restore"/"Delete permanently" button has the same name; the search input is not a combobox; recycle tabs and mobile filter pills have no `aria-pressed`/`role="tab"`; tabs have no `aria-controls` or arrow-key handling.
+- **Root Cause:** Visual-only state and generic names; missing ARIA attributes.
+- **Fix Approach:** Recycle rows name the item in each action, the search input is a combobox, tabs/pills report aria-pressed, and SegmentedTabs supports Left/Right arrows.
+- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); pending merge.
+
+---
+
 ## BUG-65: Tag ledger shows the wrong member for a transaction
 
 - **Status:** fixed

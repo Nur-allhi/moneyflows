@@ -3527,3 +3527,20 @@ typecheck / full `eslint src --max-warnings 0` / vitest 31 / build pass on every
 - `dev` = `40c9029`, one test-only commit ahead of `master` (v2.10.0, untouched). `feature/behavioral-e2e-flows` kept on the remote. No open bugs.
 - **Next up:** if a release is wanted, that needs a separate approval for the version bump + `dev → master`; otherwise choose the next candidate — accessibility checks, dependency/bundle hygiene, or S-5 search benchmark.
 
+## Session 2026-12-04 21:06 — accessibility batch A (T-184)
+
+### Changes
+- User chose accessibility checks as the next priority, then approved **Option A** (focused manual/runtime pass, no axe-core dependency) on a **new branch** `feature/accessibility-checks` off `dev` at `aab4b15`. No merge or version bump.
+- Added T-184 to `docs/TICKETS.md`. Audited the core flows at 1440/390 in dark/light and the dark background presets using a throwaway Playwright diagnostic (deleted after use), plus a read-only static audit. Desktop dark/light measured clean (names, focus rings, contrast); phone found 40x40 header icons and 3.56–3.85:1 month labels.
+- Logged **12 open bugs (BUG-66…BUG-77)** in `docs/BUGS.md` before any fix (§3.11), then implemented **batch A** at the user's explicit choice: BUG-66, 67, 69, 70, 71, 72, 73, 74. Their statuses are now `fixed` with approach/resolution notes; BUG-68, 75, 76, 77 remain open.
+- Fixes: wizard layouts/states are labelled dialogs with Escape via `useCallback`-stabilised close; blanket Enter-to-submit removed and `SegmentedTabs` gained Left/Right arrows; FormInput/Textarea/Select/AmountInput and the date field expose `aria-label` while keeping placeholder text in the name so existing locators still work; Enter/Space handlers on LedgerTable rows, AccountCard, dashboard account/tx/loan rows and phone ledger rows; Space + `aria-expanded`/`aria-pressed` on disclosures; `aria-label`s on picker/calendar icon buttons; named settings inputs and Primary Member picker with `aria-modal` + Escape; context-rich RecycleRow actions, combobox search and pressed state on tabs/pills.
+- GitNexus impact warned CRITICAL for several shared components (all showed identical 73/38 expansion counts); text search confirmed the real callers are few (LedgerTable ~6 screens, AccountCard 2, SegmentedTabs 1, RecycleRow 1, MemberPicker 1) and all edits were additive ARIA/keyboard props.
+- Docs: `CHANGELOG [Unreleased]` gained an Added note for the guard and a Fixed section for the eight bugs; BUGS.md re-ordered so the four remaining open bugs sit above the fixed ones.
+
+### Skill(s) Used
+- ui-ux-pro-max, code-reviewer
+
+### Status
+- On `feature/accessibility-checks`, one commit pending. Gates green: `typecheck` 0, `lint --max-warnings 0` 0, build green, 299 unit, Playwright **64/64** (56 existing + 8 new `e2e/accessibility-basics.spec.ts`; the throwaway audit spec was removed). `master` untouched at v2.10.0.
+- **Next up:** user approval to squash-merge into `dev`, then batch B (BUG-75 touch targets, BUG-76 contrast, BUG-77 reduced motion) and the shared focus trap BUG-68 as a separate reviewed change.
+

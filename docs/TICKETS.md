@@ -604,6 +604,18 @@ Branch `google_signin_backup`. Sequential tickets, one commit each. All UI passe
 4. Test-only work: no version bump; run the full Playwright suite plus typecheck/lint/build and `detect_changes` before committing.
 **Acceptance:** the four journeys pass on a cold seeded app and assert real stored values (balances, restored rows, PDF text), the full existing suite stays green, and no app behaviour or version changed.
 
+### T-184 - Focused accessibility pass on core flows
+**Skill:** `ui-ux-pro-max`, `code-reviewer`
+**Effort:** M
+**File(s):** scoped UI components/CSS modules as defects are found; a new small e2e a11y guard; `docs/BUGS.md`, `docs/TICKETS.md`, `session_log.md`. No new dependency (axe-core explicitly declined for this pass).
+**Content:**
+1. Audit the main flows only — dashboard, member profile + ledger, transaction wizard and its detail/edit/delete modals, settings, recycle bin — at 1440px and 390px, in dark and light themes and across the background presets.
+2. Check keyboard-only reachability and tab order, visible `focus-visible` rings, names for icon-only buttons, real label associations for form fields, Escape/outside-click dismissal, 44x44 phone touch targets, `prefers-reduced-motion`, and 4.5:1 text contrast. Reuse `DESIGN_IDENTITY.md` §17 and token-only CSS; no new library.
+3. Log every real defect in `docs/BUGS.md` before fixing it (§3.11), then fix it with existing tokens/components (approach already approved as A). Add a small Playwright guard for the concrete checks; keep the existing suite green.
+4. No version bump in this batch; any release decision (PATCH for a11y polish) is separate.
+**Batch note (2026-12-04):** Batch A is done on `feature/accessibility-checks` — BUG-66/67/69/70/71/72/73/74 fixed with `e2e/accessibility-basics.spec.ts` as the guard. Still open for a later batch: BUG-68 (shared focus trap), BUG-75 (44px targets), BUG-76 (contrast), BUG-77 (reduced motion).
+**Acceptance:** every checked flow is keyboard-usable with visible focus and named controls, contrast/touch-target/reduced-motion findings are resolved or documented, defects have BUGS.md entries, the new guard plus the full suite pass, and typecheck/lint/build/`detect_changes` are green.
+
 ## Following Phase
 Candidates after cleanup: Other Ledgers V2 (dual-post, already spec'd), Supabase sync groundwork, budgets/goals expansion, CSV export.
 

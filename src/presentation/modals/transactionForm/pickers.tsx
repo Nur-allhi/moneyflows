@@ -37,7 +37,7 @@ export function SourceDestinationPickers(props: PickerProps) {
         <div className={styles.pickerHeader}>
           <button className={`${styles.pickerBack} ${backKey > 0 ? 'anim-nudge' : ''}`} onClick={() => { replayBack(); setPickerMember(null); }} style={{ visibility: !pickerMember ? 'hidden' : 'visible' }} aria-label="Back to members"><span className="anim-target" key={backKey}><ChevronLeftIcon size={16} /></span></button>
           <span className={styles.pickerTitle}>{pickerMember ? 'Select Account' : 'Select Member'}</span>
-          <button className={`${styles.pickerClose} ${closeKey > 0 ? 'anim-twist' : ''}`} onClick={() => { replayClose(); setPickerField(null); setPickerMember(null); }}>
+          <button className={`${styles.pickerClose} ${closeKey > 0 ? 'anim-twist' : ''}`} onClick={() => { replayClose(); setPickerField(null); setPickerMember(null); }} aria-label="Close">
             <svg key={closeKey} width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
           </button>
         </div>
@@ -143,7 +143,7 @@ export function LenderPicker({ show, onClose, lenderOptions, selectedLenderId, s
       <div className={styles.pickerModal} onClick={(e) => e.stopPropagation()}>
         <div className={styles.pickerHeader}>
           <span className={styles.pickerTitle}>Pay To — Select Lender</span>
-          <button className={`${styles.pickerClose} ${lenderCloseKey > 0 ? 'anim-twist' : ''}`} onClick={() => { replayLenderClose(); onClose(); }}>
+          <button className={`${styles.pickerClose} ${lenderCloseKey > 0 ? 'anim-twist' : ''}`} onClick={() => { replayLenderClose(); onClose(); }} aria-label="Close">
             <svg key={lenderCloseKey} width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
           </button>
         </div>
@@ -189,7 +189,7 @@ export function BorrowerPicker({ show, onClose, repayStackOptions, selectedBorro
       <div className={styles.pickerModal} onClick={(e) => e.stopPropagation()}>
         <div className={styles.pickerHeader}>
           <span className={styles.pickerTitle}>Select Counterparty</span>
-          <button className={`${styles.pickerClose} ${borrowerCloseKey > 0 ? 'anim-twist' : ''}`} onClick={() => { replayBorrowerClose(); onClose(); }}>
+          <button className={`${styles.pickerClose} ${borrowerCloseKey > 0 ? 'anim-twist' : ''}`} onClick={() => { replayBorrowerClose(); onClose(); }} aria-label="Close">
             <svg key={borrowerCloseKey} width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
           </button>
         </div>
