@@ -3497,3 +3497,19 @@ typecheck / full `eslint src --max-warnings 0` / vitest 31 / build pass on every
 - Full gates on the final release tree: `typecheck` 0, `lint --max-warnings 0` 0, `build` green, unit **299/299**, Playwright **52/52**.
 - `master` release merge, annotated `v2.10.0` tag and push follow in this session.
 
+## Session 2026-12-04 19:10 — full-journey e2e flows (T-183)
+
+### Changes
+- User chose behavioral e2e flows as the first priority among the four next-up items, plus a **new feature branch**. Created `feature/behavioral-e2e-flows` off `dev` at v2.10.0 — nothing merged anywhere.
+- **T-183 implemented** as four complete browser journeys in `e2e/flows/19..22-*.spec.ts` plus a shared `e2e/helpers/behavioral.ts`: (1) `=5+4+1` → saved expense → DBBL ledger balance 69,990 and a valid PDF; (2) edit 1000→1500 → delete → Recycle Bin restore, checking the balance at every step; (3) transfer 500 DBBL→Cash with both ledgers showing the row and the family net unchanged; (4) restore the newest auto-backup to remove a later expense.
+- No app code changed. Test-side corrections found during the run: Recycle Bin restore reloads the *current* route (navigate home afterwards); the profile hero renders `64,000BDT` without a space; selecting an account collapses the Linked Accounts dropdown; and `page.goto('/settings')` fully reloads the app, which takes a fresh snapshot of the changed data — Settings must be reached by SPA click for the restore-point journey to be meaningful.
+- Docs: T-183 ticket added to `docs/TICKETS.md`, `[Unreleased] Added` note in `CHANGELOG.md`, no version bump (test-only per VERSIONING §3 rule 4). `detect_changes --scope all`: no graph changes (tests only).
+- **No product defects found** — every journey passed once the test-side issues above were fixed.
+
+### Skill(s) Used
+- code-reviewer
+
+### Status
+- On `feature/behavioral-e2e-flows`, one test/docs commit pending. Gates green: `typecheck` 0, `lint --max-warnings 0` 0, `build` green, unit **299/299**, Playwright **56/56** (52 existing + 4 new, 4.4m). `master` untouched at v2.10.0.
+- **Next up:** user approval to squash-merge this branch into `dev`; the other three candidates (accessibility checks, dependency/bundle hygiene, S-5 search benchmark) remain unstarted.
+
