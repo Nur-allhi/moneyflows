@@ -3544,3 +3544,17 @@ typecheck / full `eslint src --max-warnings 0` / vitest 31 / build pass on every
 - On `feature/accessibility-checks`, one commit pending. Gates green: `typecheck` 0, `lint --max-warnings 0` 0, build green, 299 unit, Playwright **64/64** (56 existing + 8 new `e2e/accessibility-basics.spec.ts`; the throwaway audit spec was removed). `master` untouched at v2.10.0.
 - **Next up:** user approval to squash-merge into `dev`, then batch B (BUG-75 touch targets, BUG-76 contrast, BUG-77 reduced motion) and the shared focus trap BUG-68 as a separate reviewed change.
 
+## Session 2026-12-04 21:18 — merge T-184 batch A into dev
+
+### Changes
+- User explicitly approved the merge (§3.12) after the summary: `feature/accessibility-checks` → `dev`, closing T-184 batch A and BUG-66/67/69/70/71/72/73/74, with TICKETS/CHANGELOG/BUGS/session-log docs included. No `master` merge and no version bump (a PATCH decision for a11y polish belongs to a release).
+- Squash-merged into `dev` as **`ab0e981`** (REPO_RULES §3.4), pushed. `AGENTS.md` §5 latest/branch map updated in the merge, with a small follow-up docs commit for the hash.
+- Pre-merge `detect_changes --scope compare --base-ref master`: no graph changes. Gates unchanged from the feature result: typecheck 0, lint 0 warnings, build green, 299 unit, Playwright 64/64.
+
+### Skill(s) Used
+- gitnexus (merge protocol), code-reviewer (pre-merge checklist)
+
+### Status
+- `dev` = `ab0e981`, pushed; ahead of `master` (v2.10.0, untouched) with T-183 and T-184 batch A. `feature/accessibility-checks` kept on the remote. **Open bugs:** BUG-68 (shared focus trap), BUG-75 (44px targets), BUG-76 (contrast), BUG-77 (reduced motion).
+- **Next up:** batch B + focus trap, or the other candidates — dependency/bundle hygiene, S-5 search benchmark.
+
