@@ -3576,3 +3576,17 @@ typecheck / full `eslint src --max-warnings 0` / vitest 31 / build pass on every
 - On `feature/a11y-batch-b-focus`, one commit pending. Gates green: `typecheck` 0, `lint --max-warnings 0` 0, build green (earlier in the batch), unit **299/299**, Playwright **70/70** (64 existing + 6 new). `detect_changes --scope all`: no graph changes; `git diff --check` clean. `master` untouched at v2.10.0.
 - **Next up:** user approval to squash-merge into `dev`; then dependency/bundle hygiene or S-5 search benchmark.
 
+## Session 2026-12-05 11:19 — merge T-184 batch B into dev
+
+### Changes
+- User explicitly approved the merge (§3.12) after the summary: `feature/a11y-batch-b-focus` → `dev`, closing BUG-68/75/76/77 and completing all twelve T-184 findings; CHANGELOG/TICKETS/BUGS/session-log docs included. No `master` merge and no version bump (PATCH decision belongs to a release).
+- Squash-merged into `dev` as **`b6d2bbf`** (REPO_RULES §3.4), pushed. `AGENTS.md` §5 now records T-184 complete with no open bugs; a small follow-up docs commit records the hash.
+- Pre-merge `detect_changes --scope compare --base-ref master`: no graph changes. Gates unchanged from the feature result: typecheck 0, lint 0 warnings, build green, 299 unit, Playwright 70/70.
+
+### Skill(s) Used
+- gitnexus (merge protocol), code-reviewer (pre-merge checklist)
+
+### Status
+- `dev` = `b6d2bbf`, pushed; ahead of `master` (v2.10.0, untouched) with T-183 and the complete T-184 pass. Both feature branches kept on the remote. No open bugs.
+- **Next up:** dependency/bundle hygiene or S-5 search benchmark; a release of the unreleased work needs separate approval for the version bump + `dev → master`.
+
