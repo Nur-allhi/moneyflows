@@ -49,14 +49,15 @@ interface Props {
   txCount: number;
   selectedAcct?: Account;
   transactions: Transaction[];
-  downloadPdf: () => void;
+  /** Opens the shared export-period picker; the actual PDF is built by MemberProfile. */
+  onOpenExport: () => void;
   /** T-177: transaction handed over by "Open in Ledger" (from `?tx=`). */
   focusTxId: string | null;
   onFocusConsumed: () => void;
 }
 
 export function LedgerSection(props: Props) {
-  const { isDesktop, memberAccounts, selectedAccountId, setSelectedAccountId, filteredLedger, filteredTxs, searchFilteredAll, ledgerFilter, setLedgerFilter, ledgerQuery, setLedgerQuery, tagFilter, setTagFilter, ledgerTagOptions, sortOrder, setSortOrder, showBalance, displayLimit, onReachEnd, onRowClick, onOpeningBalance, txCount, selectedAcct, transactions, downloadPdf, focusTxId, onFocusConsumed } = props;
+  const { isDesktop, memberAccounts, selectedAccountId, setSelectedAccountId, filteredLedger, filteredTxs, searchFilteredAll, ledgerFilter, setLedgerFilter, ledgerQuery, setLedgerQuery, tagFilter, setTagFilter, ledgerTagOptions, sortOrder, setSortOrder, showBalance, displayLimit, onReachEnd, onRowClick, onOpeningBalance, txCount, selectedAcct, transactions, onOpenExport, focusTxId, onFocusConsumed } = props;
   const focusedRowId = useLedgerFocus(focusTxId, onFocusConsumed);
   const { locale, currency } = useSettingsStore((s) => s.settings);
   const navigate = useNavigate();
@@ -109,7 +110,7 @@ export function LedgerSection(props: Props) {
             </h3>
             <div className={styles.ledgerPanelFilter} ref={filterWrapRef}>
               <LedgerSearch value={ledgerQuery} onChange={setLedgerQuery} />
-              <button className={`${styles.pdfBtn} ${pdfKey > 0 ? 'anim-pop' : ''}`} onClick={() => { replayPdf(); downloadPdf(); }} title="Download PDF" aria-label="Download PDF">
+              <button className={`${styles.pdfBtn} ${pdfKey > 0 ? 'anim-pop' : ''}`} onClick={() => { replayPdf(); onOpenExport(); }} title="Download PDF" aria-label="Download PDF">
                 <span className="anim-target" key={pdfKey}>
                 <span className={styles.pdfBtnIcon}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
@@ -249,7 +250,7 @@ export function LedgerSection(props: Props) {
               <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="18" height="18"><circle cx="8" cy="8" r="5.5" /><path d="M12 12l4 4" /></svg>
               </span>
             </button>
-            <button className={`${styles.downloadBtn} ${dlKey > 0 ? 'anim-pop' : ''}`} onClick={() => { replayDl(); downloadPdf(); }} aria-label="Download PDF">
+            <button className={`${styles.downloadBtn} ${dlKey > 0 ? 'anim-pop' : ''}`} onClick={() => { replayDl(); onOpenExport(); }} aria-label="Download PDF">
               <span className="anim-target" key={dlKey}>
               <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="18" height="18"><path d="M15 12v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2" /><polyline points="6 9 9 12 12 9" /><line x1="9" y1="3" x2="9" y2="12" /></svg>
               </span>

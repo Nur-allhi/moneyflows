@@ -3625,3 +3625,48 @@ typecheck / full `eslint src --max-warnings 0` / vitest 31 / build pass on every
 - `dev` = `b6d2bbf`, pushed; ahead of `master` (v2.10.0, untouched) with T-183 and the complete T-184 pass. Both feature branches kept on the remote. No open bugs.
 - **Next up:** dependency/bundle hygiene or S-5 search benchmark; a release of the unreleased work needs separate approval for the version bump + `dev → master`.
 
+
+## Session 2026-12-05 13:24 — T-185 ledger PDF export period picker
+
+### Changes
+- Created `feature/export-range-filter` off `dev` (no merge, no version bump) after the user confirmed all five approach choices: four ledgers only, calendar presets, modal/bottom-sheet chooser, range-anchored balances, and range applied on top of on-screen filters.
+- New pure `src/presentation/utils/exportRange.ts`: All time / This month / Last 3 months / This year / Custom with inclusive YYYY-MM-DD bounds, inverted-custom guard, `inExportRange()` and a filename suffix helper. New shared `ExportRangeSheet` (desktop Modal / phone BottomSheet) + `useExportRange` hook; DatePicker captions are spans, never `<label>` (BUG-51).
+- Wired the member ledger (`MemberProfile` / `LedgerSection` / `pdfExport`), group ledger, tag ledger (`tagPdfExport`) and other-ledger detail. Loan detail and the member report keep their own date filters. Opening balances re-anchor at the range start; other-ledger balances use the pure `rangedLedgerBalances` helper with unit tests. Existing search/type pills still narrow the export.
+- Tests: 9 new `exportRange` unit cases + 4 other-ledger balance cases; new `e2e/export-range.spec.ts` (desktop All time/custom/inverted range, phone bottom sheet) and the two existing specs that assumed Download PDF exported immediately were updated for the confirmation step. Docs: T-185 added to `docs/TICKETS.md`.
+
+### Skill(s) Used
+- frontend-design, ui-ux-pro-max, senior-frontend
+
+### Status
+- Committed on `feature/export-range-filter` as **`0dc57e7`** (`feat(export): add shared period picker for ledger PDFs (T-185)`), 20 files. No merge and no version bump; `master` untouched at v2.10.1.
+- Gates all green: `typecheck` 0, `lint --max-warnings 0` 0, `build` green, unit **312/312**, full Playwright **75/75** (5 new T-185 cases, including the phone bottom sheet). GitNexus `detect-changes --scope all`: 12 files / 3 symbols, 0 affected processes, low risk; `git diff --check` clean.
+- **Next up:** user approval to squash-merge into `dev`; release is a MINOR bump at a separate, explicitly approved release.
+
+## Session 2026-12-05 13:47 — BUG-79 export picker footer (T-185 follow-up)
+
+### Changes
+- Page feedback on the T-185 picker: the Cancel / Download PDF pair sat right-aligned and flush with the dialog's bottom edge. Logged first per §3.11, then fixed as instructed (§3.10 — user asked for centred buttons with bottom margin).
+- `ExportRangeSheet.module.css`: `.footer` is now `justify-content: center; width: 100%` with a `margin-bottom`; `.footer .cancelBtn` / `.footer .downloadBtn` got `flex: 0 0 auto` so `Modal.module.css`'s broad `.footer button { flex: 1 }` no longer stretches them. The phone breakpoint repeats the same selector specificity to keep both buttons stretched to share the sheet width.
+- Guard added to `e2e/export-range.spec.ts`: measures bounding boxes and asserts the button pair is centred inside the dialog (±2px) and that ≥8px separates the footer from the dialog's bottom edge. Verified visually at 1864x949.
+
+### Skill(s) Used
+- ui-ux-pro-max, frontend-design
+
+### Status
+- All on `feature/export-range-filter`, still unmerged. Gates: typecheck 0, lint 0, build green, unit **312/312**, `e2e/export-range.spec.ts` **6/6** (5 T-185 + the new BUG-79 guard). BUGS.md BUG-79 marked fixed.
+- **Next up:** user approval to squash-merge into `dev`; release is a MINOR bump (2.10.1 → 2.11.0) at a separate, explicitly approved release.
+
+## Session 2026-12-05 14:02 — T-185 squash-merged to dev + v2.11.0 released
+
+### Changes
+- Squash-merged `feature/export-range-filter` into `dev` as **`9b6083a`** (`feat(export): add shared period picker for ledger PDFs (T-185, BUG-79)`), 22 files. Added the missing CHANGELOG `[Unreleased]` entry first (REPO_RULES §5) as `8453eb6` on the branch, so the squash carried it.
+- MINOR bump to **v2.11.0** on `dev` (VERSIONING §2: `feat:` + `Added`): `package.json`, `whatsNew.ts` entry, `CHANGELOG` heading moved out of Unreleased, README badge. BUGS.md BUG-79 was already `fixed`.
+- Merged `dev` → `master` (no-ff) per VERSIONING §5 and tagged `v2.11.0`, pushed with `--follow-tags`. `dev` fast-forwarded to `master`.
+
+### Skill(s) Used
+- senior-frontend, code-reviewer
+
+### Status
+- `dev` and `master` both at **v2.11.0** (`9b6083a` + bump). T-185 and BUG-79 shipped.
+- Gates on the merged result: typecheck 0, lint 0 warnings, build green, unit **312/312**, full Playwright **76/76** (~5.6 min), `detect-changes --scope compare --base-ref master` low risk / 0 affected processes.
+- **No open bugs.** Next up: dependency/bundle hygiene, S-5 search benchmark.

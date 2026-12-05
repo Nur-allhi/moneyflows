@@ -28,12 +28,16 @@ async function seedTagged(page: Page, extraGroceriesTag = false, nonPrimaryOwner
 }
 
 async function downloadTagPdf(page: Page, contains: string[] = [], notContains: string[] = []) {
-  const button = page.getByRole('button', { name: 'Download PDF' });
+  const button = page.getByRole('button', { name: 'Download PDF' }).first();
   await expect(button).toBeVisible();
   await expect(button).toBeEnabled();
   const [download] = await Promise.all([
     page.waitForEvent('download'),
-    button.click(),
+    (async () => {
+      await button.click();
+      // T-185: the button now opens the period picker; All time is preselected.
+      await page.getByTestId('export-range-footer').getByRole('button', { name: 'Download PDF' }).click();
+    })(),
   ]);
   expect(download.suggestedFilename()).toBe('tag_groceries_ledger.pdf');
   const path = await download.path();

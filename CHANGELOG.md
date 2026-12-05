@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Placeholder
 
+## [2.11.0] - 2026-12-05
+
+### Added
+- **Ledger PDFs can be exported for a chosen period (T-185)** — Download PDF on a member ledger, group ledger, tag ledger or Other Ledger now opens a small period chooser first: All time, This month, Last 3 months, This year, or a custom From–To. Only the matching rows go into the PDF, the current search and type filters still apply on top, and opening balances re-anchor at the start of the range so a partial-year statement still agrees with the register. Ranged files are named with the dates they cover; All time keeps the previous filename and content.
+
+### Fixed
+- **Export period buttons are centred in their dialog (BUG-79)** — the Cancel and Download PDF pair now sits in the middle of the chooser with clear space below it, instead of being pushed to the right and hugging the bottom edge.
+
 ## [2.10.1] - 2026-12-05
 
 ### Added

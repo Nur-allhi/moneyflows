@@ -3,6 +3,7 @@ import { shortDate } from '../../constants/dates';
 import { formatAmount } from '../../utils/format';
 import { pdfDescription } from '../../utils/groupLedgerLegs';
 import type { TagLedgerRowResolver } from '../../utils/tagLedgerRow';
+import { exportRangeSuffix, type ExportRange } from '../../utils/exportRange';
 
 export type TagPdfRow = {
   date: string;
@@ -57,7 +58,7 @@ export function buildTagPdfRows({ txs, resolve, isCredit, locale, currency }: Ta
   return { rows, totalIn, totalOut };
 }
 
-export async function downloadTagPdf({ tag, ...data }: TagPdfData & { tag: string }) {
+export async function downloadTagPdf({ tag, range, ...data }: TagPdfData & { tag: string; range: ExportRange }) {
   const { txs, locale, currency } = data;
   const { rows, totalIn, totalOut } = buildTagPdfRows(data);
   if (rows.length === 0) return;
@@ -78,7 +79,8 @@ export async function downloadTagPdf({ tag, ...data }: TagPdfData & { tag: strin
   const first = txs[0];
   const last = txs[txs.length - 1];
   if (first && last) {
-    doc.text(`Period: ${shortDate(first.date, locale)} - ${shortDate(last.date, locale)}`, 14, 36);
+    const ranged = !!range.start || !!range.end;
+    doc.text(`Period: ${shortDate(first.date, locale)} - ${shortDate(last.date, locale)}${ranged ? ` (${range.label})` : ''}`, 14, 36);
   }
 
   const total = (label: string, value: number, y: number) => {
@@ -109,5 +111,5 @@ export async function downloadTagPdf({ tag, ...data }: TagPdfData & { tag: strin
 
   doc.text('MoneyFlows \u2014 System generated report', pageW / 2, doc.internal.pageSize.getHeight() - 10, { align: 'center' });
   const slug = tag.replace(/[^\w-]+/g, '_');
-  doc.save(`tag_${slug}_ledger.pdf`);
+  doc.save(`tag_${slug}_ledger${exportRangeSuffix(range)}.pdf`);
 }

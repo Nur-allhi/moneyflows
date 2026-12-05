@@ -35,6 +35,8 @@ test.describe('19 behavioral journey — calculator to ledger and PDF', () => {
 
     const downloadPromise = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Download PDF' }).first().click();
+    // T-185: confirm the picker's default All time range.
+    await page.getByTestId('export-range-footer').getByRole('button', { name: 'Download PDF' }).click();
     const pdf = await downloadPromise;
     expect(pdf.suggestedFilename()).toMatch(/\.pdf$/i);
     const file = await pdf.path();
