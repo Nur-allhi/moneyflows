@@ -34,7 +34,7 @@ Living queue of known issues. Maintained per the BUG TRACKING PROTOCOL (AGENTS.m
 - **Description:** The wizard renders plain `<div>`s: `getByRole('dialog', { name: 'New Transaction' })` finds nothing, Escape does not close it, and background content stays reachable. Expected: a labelled modal dialog that closes on Escape and moves/returns focus.
 - **Root Cause:** No `role="dialog"`, `aria-modal`, `aria-label`, Escape handler, or focus management on the wizard layouts.
 - **Fix Approach:** Dialog role/labels added to the wizard layouts and Escape wired to close; focus trap remains BUG-68.
-- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); pending merge.
+- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); released in v2.10.1.
 
 ## BUG-67: Enter inside the wizard body submits instead of activating the focused control
 - **Status:** fixed
@@ -44,7 +44,7 @@ Living queue of known issues. Maintained per the BUG TRACKING PROTOCOL (AGENTS.m
 - **Description:** Any Enter press in the form body calls `handleSubmit()`; focusing the Expense tab and pressing Enter does not switch tabs. Expected: Enter activates the focused control, and only the submit button (or amount field) submits.
 - **Root Cause:** A blanket `onKeyDown` on both layout wrappers intercepts Enter before the target control.
 - **Fix Approach:** Removed the blanket Enter-to-submit handler on both form wrappers; native control activation restored.
-- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); pending merge.
+- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); released in v2.10.1.
 
 ## BUG-68: Shared Modal and BottomSheet do not trap or restore focus
 - **Status:** fixed
@@ -54,7 +54,7 @@ Living queue of known issues. Maintained per the BUG TRACKING PROTOCOL (AGENTS.m
 - **Description:** After opening an overlay, repeated Tab moves focus into the page behind it; 15/15 Tab presses left the open wizard overlay. Closing can leave focus on a detached element. Expected: focus starts inside, stays inside until closed, then returns to the trigger.
 - **Root Cause:** Components declare `role="dialog"`/`aria-modal` but implement no focus trap, initial focus, or focus restore.
 - **Fix Approach:** New useFocusTrap hook used by Modal, BottomSheet and the wizard: focus starts inside, Tab/Shift+Tab stays inside, and focus returns to the trigger on close.
-- **Resolved:** 2026-12-05 — fixed on `feature/a11y-batch-b-focus` (T-184 batch B); pending merge.
+- **Resolved:** 2026-12-05 — fixed on `feature/a11y-batch-b-focus` (T-184 batch B); released in v2.10.1.
 
 ## BUG-69: Form labels are spans with no association to their inputs
 - **Status:** fixed
@@ -64,7 +64,7 @@ Living queue of known issues. Maintained per the BUG TRACKING PROTOCOL (AGENTS.m
 - **Description:** Visible labels (`Amount`, `Description`, `Date`) are `<span>`s; `getByRole('textbox', { name: 'Description' })` finds nothing and the edit modal's description has no placeholder at all. Placeholders become the only accessible name. Expected: each field has a real label association.
 - **Root Cause:** `FormField` renders the label as a span with no `htmlFor`/`id` and no `aria-label`.
 - **Fix Approach:** FormInput/FormTextarea/FormSelect/AmountInput and the date field now expose aria-label; placeholder text kept in the name so existing locators still work.
-- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); pending merge.
+- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); released in v2.10.1.
 
 ## BUG-70: Ledger rows, account cards and clickable divs are not keyboard-operable
 - **Status:** fixed
@@ -74,7 +74,7 @@ Living queue of known issues. Maintained per the BUG TRACKING PROTOCOL (AGENTS.m
 - **Description:** These rows/cards are `role="button"` with `tabIndex=0` but have no `onKeyDown`, so Enter/Space never opens transaction details; several dashboard rows have no role or tab stop at all. Expected: keyboard users can open the same details a click opens.
 - **Root Cause:** Click-only handlers; keyboard path omitted.
 - **Fix Approach:** Enter/Space handlers added to LedgerTable rows, AccountCard, dashboard tx/account/loan rows and the phone ledger rows.
-- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); pending merge.
+- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); released in v2.10.1.
 
 ## BUG-71: `role="button"` disclosures handle Enter only and lack `aria-expanded`
 - **Status:** fixed
@@ -84,7 +84,7 @@ Living queue of known issues. Maintained per the BUG TRACKING PROTOCOL (AGENTS.m
 - **Description:** Space does nothing on these toggles and assistive tech cannot tell whether they are open. Expected: Enter and Space both toggle, with `aria-expanded` reflecting state.
 - **Root Cause:** `onKeyDown` checks only `Enter`; no ARIA state.
 - **Fix Approach:** Space support plus aria-expanded on disclosures and aria-pressed on the All Accounts option.
-- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); pending merge.
+- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); released in v2.10.1.
 
 ## BUG-72: Icon-only close and date-picker buttons have no accessible name
 - **Status:** fixed
@@ -94,7 +94,7 @@ Living queue of known issues. Maintained per the BUG TRACKING PROTOCOL (AGENTS.m
 - **Description:** Picker close buttons and the calendar trigger are icon-only with no `aria-label`/`title`. Expected: every icon-only control announces its purpose (e.g. "Close", "Choose date").
 - **Root Cause:** Lucide SVG buttons rendered without a name.
 - **Fix Approach:** aria-label="Close" on picker close buttons and "Choose date" on the calendar trigger.
-- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); pending merge.
+- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); released in v2.10.1.
 
 ## BUG-73: Settings fields and Primary Member picker are unnamed or under-specified
 - **Status:** fixed
@@ -104,7 +104,7 @@ Living queue of known issues. Maintained per the BUG TRACKING PROTOCOL (AGENTS.m
 - **Description:** Currency/locale inputs are named only by placeholder; the two number inputs have neither label nor placeholder; the Primary Member trigger has no `aria-label`, `aria-haspopup` or `aria-expanded`, and its nested dialog has no `aria-modal`/Escape.
 - **Root Cause:** `<label>` elements are siblings with no `htmlFor`, and the custom picker lacks dialog semantics.
 - **Fix Approach:** aria-label on settings inputs; Primary Member trigger gains aria-label/haspopup/expanded and its dialog gains aria-modal plus Escape.
-- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); pending merge.
+- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); released in v2.10.1.
 
 ## BUG-74: Weak state semantics in Recycle Bin, global search and filter pills
 - **Status:** fixed
@@ -114,7 +114,7 @@ Living queue of known issues. Maintained per the BUG TRACKING PROTOCOL (AGENTS.m
 - **Description:** Every recycle row's "Restore"/"Delete permanently" button has the same name; the search input is not a combobox; recycle tabs and mobile filter pills have no `aria-pressed`/`role="tab"`; tabs have no `aria-controls` or arrow-key handling.
 - **Root Cause:** Visual-only state and generic names; missing ARIA attributes.
 - **Fix Approach:** Recycle rows name the item in each action, the search input is a combobox, tabs/pills report aria-pressed, and SegmentedTabs supports Left/Right arrows.
-- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); pending merge.
+- **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); released in v2.10.1.
 
 ---
 
@@ -126,7 +126,7 @@ Living queue of known issues. Maintained per the BUG TRACKING PROTOCOL (AGENTS.m
 - **Description:** Runtime measurement found 40x40 header buttons (Search, Settings, theme, cloud sync); CSS review finds more 22–36px controls. Expected: at least 44x44 (or an equivalent hit area) on phones.
 - **Root Cause:** Fixed icon-button sizes below the touch-target minimum.
 - **Fix Approach:** Phone-only media queries give header/wizard/modal/recycle/ledger icon controls a 44x44 hit area and pill/select controls a 44px min-height; desktop visuals unchanged.
-- **Resolved:** 2026-12-05 — fixed on `feature/a11y-batch-b-focus` (T-184 batch B); pending merge.
+- **Resolved:** 2026-12-05 — fixed on `feature/a11y-batch-b-focus` (T-184 batch B); released in v2.10.1.
 
 ## BUG-76: Text contrast below 4.5:1 in the dark dashboard and some accents
 - **Status:** fixed
@@ -136,7 +136,7 @@ Living queue of known issues. Maintained per the BUG TRACKING PROTOCOL (AGENTS.m
 - **Description:** The dashboard month labels measure 3.56–3.85:1 in dark mode (oklch 0.6 grey). Static review also flags `--color-text-on-primary` on coral/pink/teal and `--color-primary` used as text on light paper for some accents. Expected: 4.5:1 for normal text in every theme/accent.
 - **Root Cause:** Grey/accent token choices on their actual surfaces.
 - **Fix Approach:** Root --color-text-on-primary switched to dark text; new --color-accent-text darkens accents for text on light paper while hues stay the same; txMonth uses the high-contrast text token.
-- **Resolved:** 2026-12-05 — fixed on `feature/a11y-batch-b-focus` (T-184 batch B); pending merge.
+- **Resolved:** 2026-12-05 — fixed on `feature/a11y-batch-b-focus` (T-184 batch B); released in v2.10.1.
 
 ## BUG-77: Reduced-motion guards missing from several animated components
 - **Status:** fixed
@@ -146,7 +146,7 @@ Living queue of known issues. Maintained per the BUG TRACKING PROTOCOL (AGENTS.m
 - **Description:** These CSS files define animations without a `prefers-reduced-motion: reduce` fallback. Expected: motion is disabled or reduced when the OS requests it.
 - **Root Cause:** Guards were added to 13 files but not these.
 - **Fix Approach:** One global prefers-reduced-motion guard in reset.css disables animation/transition/scroll motion for all components, including future ones.
-- **Resolved:** 2026-12-05 — fixed on `feature/a11y-batch-b-focus` (T-184 batch B); pending merge.
+- **Resolved:** 2026-12-05 — fixed on `feature/a11y-batch-b-focus` (T-184 batch B); released in v2.10.1.
 
 ## BUG-78: Desktop header search is not horizontally centered
 - **Status:** fixed
@@ -156,7 +156,7 @@ Living queue of known issues. Maintained per the BUG TRACKING PROTOCOL (AGENTS.m
 - **Description:** On desktop the global search input sat left of the header's center — measured center x≈493 against a header center x≈1045 at 1864px — while the date and control buttons occupied the far right. Expected: the search field is centered horizontally in the header regardless of how wide the breadcrumb or right-hand controls are.
 - **Root Cause:** `.searchWrap` was a flex item with `flex: 1; max-width: 400px` flowing immediately after the non-shrinking `.left`, while `.right` used `margin-left: auto`; its position therefore depended on the widths of the neighbouring groups rather than the header center.
 - **Fix Approach:** User chose absolute centering (§3.10): at ≥1400px the search wrap is absolutely centered in the header (`left: 50%`, `translateX(-50%)`, 400px wide); below 1400px the original flex flow is kept because a 400px centered box would overlap the date/controls. A Playwright guard at 1864px asserts the two centers match within 2px.
-- **Resolved:** 2026-12-05 — fixed on `dev` (CSS + e2e guard; no version bump).
+- **Resolved:** 2026-12-05 — fixed on `dev`, released in v2.10.1 (CSS + e2e guard).
 
 ---
 

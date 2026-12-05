@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Placeholder
+
+## [2.10.1] - 2026-12-05
+
 ### Added
 - Four full-journey browser tests (T-183) that follow complete tasks instead of checking that pages open: a calculator result saved as a transaction and carried into the ledger and PDF; edit → delete → restore with balances checked after each step; a transfer between two accounts; and recovering from an automatic restore point. No app behaviour changed.
 - A small browser guard for the keyboard and labelling basics (T-184 batch A): the wizard is a named dialog, Enter activates the focused control, ledger rows and disclosures work from the keyboard, and settings/fields/buttons have accessible names.

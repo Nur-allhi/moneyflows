@@ -7,6 +7,15 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    version: '2.10.1',
+    items: [
+      'The transaction form now behaves like a proper dialog: Escape closes it, and Enter activates the button you are on.',
+      'Buttons and fields have clearer names, and ledger rows can be opened with the keyboard.',
+      'Phone buttons have larger tap areas, animations follow your device’s reduced-motion setting, and text is easier to read in dark mode.',
+      'The search box is now in the middle of the header on large screens.',
+    ],
+  },
+  {
     version: '2.10.0',
     items: [
       'You can now do a small calculation right inside an amount field. Type = first, then something like 5+4+1, and the answer appears under the field after a short pause.',

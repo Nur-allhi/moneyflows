@@ -1,5 +1,22 @@
 # MoneyFlows — Session Log
 
+## Session 2026-12-05 11:55
+
+### Changes
+- User asked to push `dev` and merge to `master` with a proper version bump, and to check the changelog first. `[Unreleased]` contained only test additions (T-183 journeys, T-184 browser guard) and fixes (T-184 BUG-66…BUG-77, BUG-78); `git log master..dev` has no `feat:` commit and no new user-visible feature → **PATCH, 2.10.0 → 2.10.1** per `docs/VERSIONING.md` §2 (highest matching row).
+- Atomic bump commit on `dev`: `package.json`, `whatsNew.ts` (new 2.10.1 plain-English entry), `CHANGELOG.md` (`[Unreleased]` → `[2.10.1] - 2026-12-05`, fresh `Placeholder`), `README.md` version badge, `docs/BUGS.md` (13 `Resolved` lines now say released in v2.10.1), `AGENTS.md` §5 (Latest + branch map). No version string written into this log as a source of truth.
+- Release: `dev` pushed, `dev → master` merged with `--no-ff`, annotated tag `v2.10.1` created on `master`, `master` + tag pushed, `dev` fast-forwarded to the merge commit.
+- Gates on the bump result: typecheck 0, lint `--max-warnings 0` 0 warnings, build, 299 unit, 71/71 Playwright. GitNexus `detect_changes` clean before both commits.
+
+### Skill(s) Used
+- gitnexus (release/version protocol + graph checks), code-reviewer (pre-merge gate checklist)
+
+### Status
+- **v2.10.1 is live on `master`** and `dev` is even with it. T-183, T-184 and BUG-78 all released. No open bugs; no merge approval outstanding.
+- **Next up:** dependency/bundle hygiene, S-5 search benchmark.
+
+---
+
 ## Session 2026-12-05 05:50
 
 ### Changes
