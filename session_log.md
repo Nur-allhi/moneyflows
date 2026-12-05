@@ -3670,3 +3670,8 @@ typecheck / full `eslint src --max-warnings 0` / vitest 31 / build pass on every
 - `dev` and `master` both at **v2.11.0** (`9b6083a` + bump). T-185 and BUG-79 shipped.
 - Gates on the merged result: typecheck 0, lint 0 warnings, build green, unit **312/312**, full Playwright **76/76** (~5.6 min), `detect-changes --scope compare --base-ref master` low risk / 0 affected processes.
 - **No open bugs.** Next up: dependency/bundle hygiene, S-5 search benchmark.
+
+### Release close-out (2026-12-05)
+- `dev` → `master` merged (`bebb295`, no-ff), tagged **v2.11.0**, pushed with `--follow-tags`; `dev` fast-forwarded to `master`. Branch map in AGENTS.md §5 updated to v2.11.0.
+- Also fixed while releasing: `package-lock.json` had been stuck at **2.4.3** for several releases because the bump checklist never included it — synced to 2.11.0 (`98e06a7`). Worth adding to `VERSIONING.md` §3 as a fifth touch.
+- BUG-79 moved into the `fixed` block in the correct severity/date position (it had been appended above the `high` entries, violating BUGS.md's own ordering rules) — `de3f2c8`.
