@@ -1,5 +1,23 @@
 # MoneyFlows — Session Log
 
+## Session 2026-12-05 05:50
+
+### Changes
+- Page feedback at 1864×949 on `/member/:id?account=...`: the header's global search sat ~550px left of the header center (measured search center x≈493 vs header center x≈1045). **BUG-78 logged first (open → fixed)** per §3.11, then the approach was chosen by the user (§3.10): **absolute centering** (they declined the three-column-grid alternative).
+- `Header.module.css`: at `min-width: 1400px` `.searchWrap` is absolutely centered (`left/top: 50%`, `translate(-50%, -50%)`, width 400px); below that the original flex flow is retained. The threshold was raised from the initially proposed 1200px after runtime measurement showed the centered 400px box overlapping the date/control group by 76px at 1200px and 36px at 1280px. A simulated long breadcrumb at 1400px still leaves a 75px gap.
+- `e2e/search.smoke.spec.ts`: new guard at 1864px asserts the search center matches the header center within 2px.
+- `docs/BUGS.md` BUG-78 status/fix approach/resolved; `CHANGELOG.md` `[Unreleased] Fixed` entry. No version bump (CSS polish; PATCH at release time).
+- Gates green: typecheck 0, lint `--max-warnings 0` 0 warnings, build, **299 unit**, **71/71 Playwright** (was 70; +1 guard). GitNexus impact `Header --upstream`: LOW/exact, 3 impacted; `detect_changes` clean before commit.
+
+### Skill(s) Used
+- gitnexus (mandatory pre-edit impact + pre-commit graph check), code-reviewer (gate/verification checklist)
+
+### Status
+- On `dev`, committed locally as `fix:` below; **not merged anywhere** and not released. `master` untouched at v2.10.0. No open bugs.
+- **Next up:** dependency/bundle hygiene, S-5 search benchmark; release decision for the accumulated unreleased dev work (T-183, T-184, BUG-78).
+
+---
+
 ## Session 2026-12-01 12:00
 
 ### Changes

@@ -29,6 +29,23 @@ test.describe('search — smoke', () => {
     await expect(results.getByText(/Groceries/i).first()).toBeVisible();
   });
 
+  // BUG-78: the header search used to sit immediately after the breadcrumb,
+  // ~550px left of center on a wide desktop. The absolute-centering rule only
+  // applies at >=1400px, so assert the real center at the reported viewport.
+  test('header global search is horizontally centered on a wide desktop', async ({ page }) => {
+    await page.setViewportSize({ width: 1864, height: 949 });
+    const header = page.locator('header');
+    const search = page.getByPlaceholder(/Search anything/i).filter({ visible: true }).first();
+    await expect(search).toBeVisible();
+    const h = await header.boundingBox();
+    const s = await search.boundingBox();
+    expect(h).not.toBeNull();
+    expect(s).not.toBeNull();
+    const headerCenter = h!.x + h!.width / 2;
+    const searchCenter = s!.x + s!.width / 2;
+    expect(Math.abs(searchCenter - headerCenter)).toBeLessThanOrEqual(2);
+  });
+
   test('ledger-scoped search stays local', async ({ page }) => {
     // Open first member ledger
     await page.getByText(/Where Your Money Is/).waitFor();

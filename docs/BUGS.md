@@ -148,6 +148,16 @@ Living queue of known issues. Maintained per the BUG TRACKING PROTOCOL (AGENTS.m
 - **Fix Approach:** One global prefers-reduced-motion guard in reset.css disables animation/transition/scroll motion for all components, including future ones.
 - **Resolved:** 2026-12-05 — fixed on `feature/a11y-batch-b-focus` (T-184 batch B); pending merge.
 
+## BUG-78: Desktop header search is not horizontally centered
+- **Status:** fixed
+- **Severity:** low
+- **Found:** 2026-12-05 (during: page feedback at 1864x949 on `/member/:id?account=...`)
+- **Location:** `src/presentation/components/Header.module.css:27-49` (`.searchWrap`), `Header.tsx:295-357`, `e2e/search.smoke.spec.ts`
+- **Description:** On desktop the global search input sat left of the header's center — measured center x≈493 against a header center x≈1045 at 1864px — while the date and control buttons occupied the far right. Expected: the search field is centered horizontally in the header regardless of how wide the breadcrumb or right-hand controls are.
+- **Root Cause:** `.searchWrap` was a flex item with `flex: 1; max-width: 400px` flowing immediately after the non-shrinking `.left`, while `.right` used `margin-left: auto`; its position therefore depended on the widths of the neighbouring groups rather than the header center.
+- **Fix Approach:** User chose absolute centering (§3.10): at ≥1400px the search wrap is absolutely centered in the header (`left: 50%`, `translateX(-50%)`, 400px wide); below 1400px the original flex flow is kept because a 400px centered box would overlap the date/controls. A Playwright guard at 1864px asserts the two centers match within 2px.
+- **Resolved:** 2026-12-05 — fixed on `dev` (CSS + e2e guard; no version bump).
+
 ---
 
 ## BUG-65: Tag ledger shows the wrong member for a transaction
