@@ -112,7 +112,7 @@
 }
 
 .tabActive {
-  color: var(--color-primary);
+color: var(--color-accent-text);
   border-bottom-color: var(--color-primary);
 }
 

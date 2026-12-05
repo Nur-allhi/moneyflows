@@ -148,6 +148,7 @@ export function LedgerTable({ rows, className = '', onRowClick, desktop = false,
                     key={`${row.date}-${row.description}-${actualIndex}`}
                     className={`${styles.row} ${styles.virtualRow}${focusClass(row.id)}`} data-tx-id={row.id} style={{ '--row-top': `${offsetY + i * itemHeight}px`, '--row-height': `${itemHeight}px` } as React.CSSProperties}
                     onClick={() => onRowClick?.(row, actualIndex)}
+                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onRowClick?.(row, actualIndex); } }}
                     role={onRowClick ? 'button' : undefined}
                     tabIndex={onRowClick ? 0 : undefined}
                   >
@@ -189,6 +190,7 @@ export function LedgerTable({ rows, className = '', onRowClick, desktop = false,
                 className={`${styles.row}${focusClass(row.id)}`}
                 data-tx-id={row.id}
                 onClick={() => onRowClick?.(row, i)}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onRowClick?.(row, i); } }}
                 role={onRowClick ? 'button' : undefined}
                 tabIndex={onRowClick ? 0 : undefined}
               >

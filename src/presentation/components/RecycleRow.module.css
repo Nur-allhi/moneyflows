@@ -140,3 +140,8 @@
     display: none;
   }
 }
+
+/* BUG-75: 44x44 touch targets on phones. */
+@media (max-width: 768px) {
+  .actionBtn { width: 44px; height: 44px; }
+}

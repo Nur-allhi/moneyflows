@@ -33,6 +33,20 @@
   text-align: center;
 }
 
+/* BUG-78: on wide desktops the global search sits at the true center of the
+   header, independent of the breadcrumb/control widths. Below 1400px the 400px
+   search box would collide with the date/controls, so the flow layout stays. */
+@media (min-width: 1400px) {
+  .searchWrap {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    flex: none;
+  }
+}
+
 @media (max-width: 768px) {
   .searchWrap {
     position: absolute;
@@ -407,7 +421,7 @@
 
 .searchActiveBtn {
   background: var(--color-primary-glow);
-  color: var(--color-primary);
+color: var(--color-accent-text);
 }
 
 .settingsWrap {
@@ -650,4 +664,10 @@
   .header {
     display: none;
   }
+}
+
+/* BUG-75: 44x44 touch targets on phones. */
+@media (max-width: 768px) {
+  .searchClear { width: 44px; height: 44px; right: 0; }
+  .backBtn, .syncBtnMobile, .themeBtn, .mobileSettingsBtn, .mobileSearchBtn { width: 44px; height: 44px; }
 }

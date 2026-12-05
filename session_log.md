@@ -1,5 +1,40 @@
 # MoneyFlows — Session Log
 
+## Session 2026-12-05 11:55
+
+### Changes
+- User asked to push `dev` and merge to `master` with a proper version bump, and to check the changelog first. `[Unreleased]` contained only test additions (T-183 journeys, T-184 browser guard) and fixes (T-184 BUG-66…BUG-77, BUG-78); `git log master..dev` has no `feat:` commit and no new user-visible feature → **PATCH, 2.10.0 → 2.10.1** per `docs/VERSIONING.md` §2 (highest matching row).
+- Atomic bump commit on `dev`: `package.json`, `whatsNew.ts` (new 2.10.1 plain-English entry), `CHANGELOG.md` (`[Unreleased]` → `[2.10.1] - 2026-12-05`, fresh `Placeholder`), `README.md` version badge, `docs/BUGS.md` (13 `Resolved` lines now say released in v2.10.1), `AGENTS.md` §5 (Latest + branch map). No version string written into this log as a source of truth.
+- Release: `dev` pushed, `dev → master` merged with `--no-ff`, annotated tag `v2.10.1` created on `master`, `master` + tag pushed, `dev` fast-forwarded to the merge commit.
+- Gates on the bump result: typecheck 0, lint `--max-warnings 0` 0 warnings, build, 299 unit, 71/71 Playwright. GitNexus `detect_changes` clean before both commits.
+
+### Skill(s) Used
+- gitnexus (release/version protocol + graph checks), code-reviewer (pre-merge gate checklist)
+
+### Status
+- **v2.10.1 is live on `master`** and `dev` is even with it. T-183, T-184 and BUG-78 all released. No open bugs; no merge approval outstanding.
+- **Next up:** dependency/bundle hygiene, S-5 search benchmark.
+
+---
+
+## Session 2026-12-05 05:50
+
+### Changes
+- Page feedback at 1864×949 on `/member/:id?account=...`: the header's global search sat ~550px left of the header center (measured search center x≈493 vs header center x≈1045). **BUG-78 logged first (open → fixed)** per §3.11, then the approach was chosen by the user (§3.10): **absolute centering** (they declined the three-column-grid alternative).
+- `Header.module.css`: at `min-width: 1400px` `.searchWrap` is absolutely centered (`left/top: 50%`, `translate(-50%, -50%)`, width 400px); below that the original flex flow is retained. The threshold was raised from the initially proposed 1200px after runtime measurement showed the centered 400px box overlapping the date/control group by 76px at 1200px and 36px at 1280px. A simulated long breadcrumb at 1400px still leaves a 75px gap.
+- `e2e/search.smoke.spec.ts`: new guard at 1864px asserts the search center matches the header center within 2px.
+- `docs/BUGS.md` BUG-78 status/fix approach/resolved; `CHANGELOG.md` `[Unreleased] Fixed` entry. No version bump (CSS polish; PATCH at release time).
+- Gates green: typecheck 0, lint `--max-warnings 0` 0 warnings, build, **299 unit**, **71/71 Playwright** (was 70; +1 guard). GitNexus impact `Header --upstream`: LOW/exact, 3 impacted; `detect_changes` clean before commit.
+
+### Skill(s) Used
+- gitnexus (mandatory pre-edit impact + pre-commit graph check), code-reviewer (gate/verification checklist)
+
+### Status
+- On `dev`, committed locally as `fix:` below; **not merged anywhere** and not released. `master` untouched at v2.10.0. No open bugs.
+- **Next up:** dependency/bundle hygiene, S-5 search benchmark; release decision for the accumulated unreleased dev work (T-183, T-184, BUG-78).
+
+---
+
 ## Session 2026-12-01 12:00
 
 ### Changes
@@ -3496,4 +3531,97 @@ typecheck / full `eslint src --max-warnings 0` / vitest 31 / build pass on every
 ### Status
 - Full gates on the final release tree: `typecheck` 0, `lint --max-warnings 0` 0, `build` green, unit **299/299**, Playwright **52/52**.
 - `master` release merge, annotated `v2.10.0` tag and push follow in this session.
+
+## Session 2026-12-04 19:10 — full-journey e2e flows (T-183)
+
+### Changes
+- User chose behavioral e2e flows as the first priority among the four next-up items, plus a **new feature branch**. Created `feature/behavioral-e2e-flows` off `dev` at v2.10.0 — nothing merged anywhere.
+- **T-183 implemented** as four complete browser journeys in `e2e/flows/19..22-*.spec.ts` plus a shared `e2e/helpers/behavioral.ts`: (1) `=5+4+1` → saved expense → DBBL ledger balance 69,990 and a valid PDF; (2) edit 1000→1500 → delete → Recycle Bin restore, checking the balance at every step; (3) transfer 500 DBBL→Cash with both ledgers showing the row and the family net unchanged; (4) restore the newest auto-backup to remove a later expense.
+- No app code changed. Test-side corrections found during the run: Recycle Bin restore reloads the *current* route (navigate home afterwards); the profile hero renders `64,000BDT` without a space; selecting an account collapses the Linked Accounts dropdown; and `page.goto('/settings')` fully reloads the app, which takes a fresh snapshot of the changed data — Settings must be reached by SPA click for the restore-point journey to be meaningful.
+- Docs: T-183 ticket added to `docs/TICKETS.md`, `[Unreleased] Added` note in `CHANGELOG.md`, no version bump (test-only per VERSIONING §3 rule 4). `detect_changes --scope all`: no graph changes (tests only).
+- **No product defects found** — every journey passed once the test-side issues above were fixed.
+
+### Skill(s) Used
+- code-reviewer
+
+### Status
+- On `feature/behavioral-e2e-flows`, one test/docs commit pending. Gates green: `typecheck` 0, `lint --max-warnings 0` 0, `build` green, unit **299/299**, Playwright **56/56** (52 existing + 4 new, 4.4m). `master` untouched at v2.10.0.
+- **Next up:** user approval to squash-merge this branch into `dev`; the other three candidates (accessibility checks, dependency/bundle hygiene, S-5 search benchmark) remain unstarted.
+
+## Session 2026-12-04 20:00 — merge T-183 into dev
+
+### Changes
+- User explicitly approved the merge (§3.12) after the summary: `feature/behavioral-e2e-flows` → `dev`, closing T-183, with TICKETS/CHANGELOG/session-log docs updates included. No `master` merge was requested or performed; no version bump (test-only).
+- Squash-merged into `dev` as **`40c9029`** (REPO_RULES §3.4), pushed. `AGENTS.md` §5 latest/branch map updated in the same merge, with a small follow-up docs commit recording the hash.
+- Pre-merge `detect_changes --scope compare --base-ref master`: no graph changes; gates unchanged from the feature result (typecheck 0, lint 0 warnings, build green, unit 299/299, Playwright 56/56).
+
+### Skill(s) Used
+- gitnexus (merge protocol), code-reviewer (pre-merge checklist)
+
+### Status
+- `dev` = `40c9029`, one test-only commit ahead of `master` (v2.10.0, untouched). `feature/behavioral-e2e-flows` kept on the remote. No open bugs.
+- **Next up:** if a release is wanted, that needs a separate approval for the version bump + `dev → master`; otherwise choose the next candidate — accessibility checks, dependency/bundle hygiene, or S-5 search benchmark.
+
+## Session 2026-12-04 21:06 — accessibility batch A (T-184)
+
+### Changes
+- User chose accessibility checks as the next priority, then approved **Option A** (focused manual/runtime pass, no axe-core dependency) on a **new branch** `feature/accessibility-checks` off `dev` at `aab4b15`. No merge or version bump.
+- Added T-184 to `docs/TICKETS.md`. Audited the core flows at 1440/390 in dark/light and the dark background presets using a throwaway Playwright diagnostic (deleted after use), plus a read-only static audit. Desktop dark/light measured clean (names, focus rings, contrast); phone found 40x40 header icons and 3.56–3.85:1 month labels.
+- Logged **12 open bugs (BUG-66…BUG-77)** in `docs/BUGS.md` before any fix (§3.11), then implemented **batch A** at the user's explicit choice: BUG-66, 67, 69, 70, 71, 72, 73, 74. Their statuses are now `fixed` with approach/resolution notes; BUG-68, 75, 76, 77 remain open.
+- Fixes: wizard layouts/states are labelled dialogs with Escape via `useCallback`-stabilised close; blanket Enter-to-submit removed and `SegmentedTabs` gained Left/Right arrows; FormInput/Textarea/Select/AmountInput and the date field expose `aria-label` while keeping placeholder text in the name so existing locators still work; Enter/Space handlers on LedgerTable rows, AccountCard, dashboard account/tx/loan rows and phone ledger rows; Space + `aria-expanded`/`aria-pressed` on disclosures; `aria-label`s on picker/calendar icon buttons; named settings inputs and Primary Member picker with `aria-modal` + Escape; context-rich RecycleRow actions, combobox search and pressed state on tabs/pills.
+- GitNexus impact warned CRITICAL for several shared components (all showed identical 73/38 expansion counts); text search confirmed the real callers are few (LedgerTable ~6 screens, AccountCard 2, SegmentedTabs 1, RecycleRow 1, MemberPicker 1) and all edits were additive ARIA/keyboard props.
+- Docs: `CHANGELOG [Unreleased]` gained an Added note for the guard and a Fixed section for the eight bugs; BUGS.md re-ordered so the four remaining open bugs sit above the fixed ones.
+
+### Skill(s) Used
+- ui-ux-pro-max, code-reviewer
+
+### Status
+- On `feature/accessibility-checks`, one commit pending. Gates green: `typecheck` 0, `lint --max-warnings 0` 0, build green, 299 unit, Playwright **64/64** (56 existing + 8 new `e2e/accessibility-basics.spec.ts`; the throwaway audit spec was removed). `master` untouched at v2.10.0.
+- **Next up:** user approval to squash-merge into `dev`, then batch B (BUG-75 touch targets, BUG-76 contrast, BUG-77 reduced motion) and the shared focus trap BUG-68 as a separate reviewed change.
+
+## Session 2026-12-04 21:18 — merge T-184 batch A into dev
+
+### Changes
+- User explicitly approved the merge (§3.12) after the summary: `feature/accessibility-checks` → `dev`, closing T-184 batch A and BUG-66/67/69/70/71/72/73/74, with TICKETS/CHANGELOG/BUGS/session-log docs included. No `master` merge and no version bump (a PATCH decision for a11y polish belongs to a release).
+- Squash-merged into `dev` as **`ab0e981`** (REPO_RULES §3.4), pushed. `AGENTS.md` §5 latest/branch map updated in the merge, with a small follow-up docs commit for the hash.
+- Pre-merge `detect_changes --scope compare --base-ref master`: no graph changes. Gates unchanged from the feature result: typecheck 0, lint 0 warnings, build green, 299 unit, Playwright 64/64.
+
+### Skill(s) Used
+- gitnexus (merge protocol), code-reviewer (pre-merge checklist)
+
+### Status
+- `dev` = `ab0e981`, pushed; ahead of `master` (v2.10.0, untouched) with T-183 and T-184 batch A. `feature/accessibility-checks` kept on the remote. **Open bugs:** BUG-68 (shared focus trap), BUG-75 (44px targets), BUG-76 (contrast), BUG-77 (reduced motion).
+- **Next up:** batch B + focus trap, or the other candidates — dependency/bundle hygiene, S-5 search benchmark.
+
+## Session 2026-12-05 11:17 — accessibility batch B + focus trap (T-184)
+
+### Changes
+- User asked for batch B + BUG-68 focus trap. Created `feature/a11y-batch-b-focus` off `dev` (no merge, no version bump). No new dependency — the user chose "swap text token, keep hues" for the accent half of BUG-76.
+- **BUG-68:** new `src/presentation/hooks/useFocusTrap.ts` (initial focus, Tab/Shift+Tab cycling, focus restored to trigger on close), used by `Modal`, `BottomSheet` and the transaction wizard's visible layout tree. GitNexus warned CRITICAL/HIGH for Modal/BottomSheet (name expansion); text search confirmed ~20 real modal/sheet call sites and all edits were additive focus behaviour only.
+- **BUG-75:** phone-only media queries in six CSS modules give header, wizard, modal, recycle and ledger icon controls 44×44 hit areas and pills/selects a 44px minimum height; desktop unchanged.
+- **BUG-77:** a single global `prefers-reduced-motion` guard in `reset.css` covers all component animations.
+- **BUG-76:** measured all six accents in-browser (white on violet/blue/coral/pink was 3.6–3.97:1). Root `--color-text-on-primary` is now dark text; a new `--color-accent-text` darkens accent-as-text on light paper while keeping hues; accent text declarations across presentation CSS now use it; `.txMonth` uses the high-contrast text token. New e2e guard asserts every accent clears 4.5:1.
+- Added `e2e/accessibility-batch-b.spec.ts` (6 cases: wizard trap, shared Modal trap, 44px phone targets, reduced motion, accent contrast, month-label contrast). Deleted the throwaway accent-measurement spec after use.
+- Docs: CHANGELOG `[Unreleased] Fixed` updated, TICKETS batch note updated, BUGS.md BUG-68/75/76/77 closed and re-sorted — all twelve T-184 bugs are now fixed with no open bugs.
+
+### Skill(s) Used
+- ui-ux-pro-max, code-reviewer
+
+### Status
+- On `feature/a11y-batch-b-focus`, one commit pending. Gates green: `typecheck` 0, `lint --max-warnings 0` 0, build green (earlier in the batch), unit **299/299**, Playwright **70/70** (64 existing + 6 new). `detect_changes --scope all`: no graph changes; `git diff --check` clean. `master` untouched at v2.10.0.
+- **Next up:** user approval to squash-merge into `dev`; then dependency/bundle hygiene or S-5 search benchmark.
+
+## Session 2026-12-05 11:19 — merge T-184 batch B into dev
+
+### Changes
+- User explicitly approved the merge (§3.12) after the summary: `feature/a11y-batch-b-focus` → `dev`, closing BUG-68/75/76/77 and completing all twelve T-184 findings; CHANGELOG/TICKETS/BUGS/session-log docs included. No `master` merge and no version bump (PATCH decision belongs to a release).
+- Squash-merged into `dev` as **`b6d2bbf`** (REPO_RULES §3.4), pushed. `AGENTS.md` §5 now records T-184 complete with no open bugs; a small follow-up docs commit records the hash.
+- Pre-merge `detect_changes --scope compare --base-ref master`: no graph changes. Gates unchanged from the feature result: typecheck 0, lint 0 warnings, build green, 299 unit, Playwright 70/70.
+
+### Skill(s) Used
+- gitnexus (merge protocol), code-reviewer (pre-merge checklist)
+
+### Status
+- `dev` = `b6d2bbf`, pushed; ahead of `master` (v2.10.0, untouched) with T-183 and the complete T-184 pass. Both feature branches kept on the remote. No open bugs.
+- **Next up:** dependency/bundle hygiene or S-5 search benchmark; a release of the unreleased work needs separate approval for the version bump + `dev → master`.
 

@@ -593,6 +593,29 @@ Branch `google_signin_backup`. Sequential tickets, one commit each. All UI passe
 4. `feat:` → MINOR bump at release per `VERSIONING.md` §2→§3.
 **Acceptance:** `=5+4+1` previews `= 10` after a pause, typing `+` continues the expression, and blur/Enter commits `10` which is the number actually saved; `=8/0` and `=5+` never produce a value; ordinary number typing is unchanged; full gates green (typecheck, lint 0 warnings, build, unit, Playwright, `detect_changes`).
 
+### T-183 - Full-journey behavioral e2e flows
+**Skill:** `code-reviewer`
+**Effort:** M
+**File(s):** new e2e spec(s) under `e2e/flows/`; `docs/TICKETS.md`, `session_log.md`. No app code unless a journey exposes a defect.
+**Content:**
+1. Four complete user journeys from a clean seeded database: (a) inline calculator `=5+4+1` → save an expense → account ledger balance and PDF agree with the committed `10`; (b) edit a transaction's amount → confirm the balance updates → delete → confirm it reverses → restore from Recycle Bin → confirm the original balance returns; (c) transfer between two accounts → both account balances show the correct out/in legs and the family total is unchanged; (d) create a restore point → change data → restore the older point → the old data comes back.
+2. Reuse the existing tiny-DB fixture and the suite's dedicated port 3001 / single worker; keep the seed byte-identical for all other specs (opt-in flags only).
+3. If a journey exposes a real defect, log it in `docs/BUGS.md` first (§3.11), then ask the user for the fix approach (§3.10) — do not fix in the same breath.
+4. Test-only work: no version bump; run the full Playwright suite plus typecheck/lint/build and `detect_changes` before committing.
+**Acceptance:** the four journeys pass on a cold seeded app and assert real stored values (balances, restored rows, PDF text), the full existing suite stays green, and no app behaviour or version changed.
+
+### T-184 - Focused accessibility pass on core flows
+**Skill:** `ui-ux-pro-max`, `code-reviewer`
+**Effort:** M
+**File(s):** scoped UI components/CSS modules as defects are found; a new small e2e a11y guard; `docs/BUGS.md`, `docs/TICKETS.md`, `session_log.md`. No new dependency (axe-core explicitly declined for this pass).
+**Content:**
+1. Audit the main flows only — dashboard, member profile + ledger, transaction wizard and its detail/edit/delete modals, settings, recycle bin — at 1440px and 390px, in dark and light themes and across the background presets.
+2. Check keyboard-only reachability and tab order, visible `focus-visible` rings, names for icon-only buttons, real label associations for form fields, Escape/outside-click dismissal, 44x44 phone touch targets, `prefers-reduced-motion`, and 4.5:1 text contrast. Reuse `DESIGN_IDENTITY.md` §17 and token-only CSS; no new library.
+3. Log every real defect in `docs/BUGS.md` before fixing it (§3.11), then fix it with existing tokens/components (approach already approved as A). Add a small Playwright guard for the concrete checks; keep the existing suite green.
+4. No version bump in this batch; any release decision (PATCH for a11y polish) is separate.
+**Batch note (2026-12-05):** Batch A is merged to `dev` (`e2e/accessibility-basics.spec.ts`); batch B is done on `feature/a11y-batch-b-focus` with `e2e/accessibility-batch-b.spec.ts`. All twelve bugs (BUG-66…BUG-77) are fixed: focus trap, 44px targets, contrast and reduced motion included. No open bugs from this workstream.
+**Acceptance:** every checked flow is keyboard-usable with visible focus and named controls, contrast/touch-target/reduced-motion findings are resolved or documented, defects have BUGS.md entries, the new guard plus the full suite pass, and typecheck/lint/build/`detect_changes` are green.
+
 ## Following Phase
 Candidates after cleanup: Other Ledgers V2 (dual-post, already spec'd), Supabase sync groundwork, budgets/goals expansion, CSV export.
 

@@ -1087,3 +1087,8 @@
   white-space: nowrap;
   flex-shrink: 0;
 }
+
+/* BUG-75: 44x44 touch targets on phones. */
+@media (max-width: 768px) {
+  .closeBtn, .pickerBack, .pickerClose { width: 44px; height: 44px; }
+}

@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Placeholder
 
+## [2.10.1] - 2026-12-05
+
+### Added
+- Four full-journey browser tests (T-183) that follow complete tasks instead of checking that pages open: a calculator result saved as a transaction and carried into the ledger and PDF; edit → delete → restore with balances checked after each step; a transfer between two accounts; and recovering from an automatic restore point. No app behaviour changed.
+- A small browser guard for the keyboard and labelling basics (T-184 batch A): the wizard is a named dialog, Enter activates the focused control, ledger rows and disclosures work from the keyboard, and settings/fields/buttons have accessible names.
+
+### Fixed
+- **Keyboard and label accessibility pass (T-184, BUG-66/67/69/70/71/72/73/74)** — the transaction wizard is now a proper dialog that closes with Escape; Enter no longer submits instead of activating a button or tab (and tabs support Left/Right arrows); form fields, icon-only buttons and settings inputs have accessible names; ledger rows, account cards, dashboard rows and disclosure toggles can be operated with Enter or Space; recycle-bin actions name the item and state is reported with ARIA. No money behaviour changed.
+- **Second accessibility pass (T-184 batch B, BUG-68/75/76/77)** — dialogs keep keyboard focus inside and return it to the trigger on close; phone controls have 44×44 hit areas; reduced-motion is respected everywhere; and text/accents now clear 4.5:1 without changing any accent hue. All twelve accessibility findings from this pass are now fixed.
+- **Header search is centered on wide desktops (BUG-78)** — at 1400px and above the global search sits in the middle of the header instead of next to the breadcrumb; narrower screens keep the existing layout.
+
 ## [2.10.0] - 2026-12-03
 
 ### Added

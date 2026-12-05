@@ -30,6 +30,7 @@ export function MoneyRegionFields({
           value={currency}
           onChange={(e) => onCurrency(e.target.value.toUpperCase())}
           placeholder="e.g. BDT, USD"
+          aria-label="Currency"
         />
       </div>
       <div className={cx.fieldGroup}>
@@ -39,6 +40,7 @@ export function MoneyRegionFields({
           value={locale}
           onChange={(e) => onLocale(e.target.value)}
           placeholder="e.g. en-IN, en-US, bn-BD"
+          aria-label="Locale"
         />
         <span className={cx.hint}>Formats numbers & dates — bn-BD renders Bengali digits.</span>
       </div>
