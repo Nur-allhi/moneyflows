@@ -3655,3 +3655,18 @@ typecheck / full `eslint src --max-warnings 0` / vitest 31 / build pass on every
 ### Status
 - All on `feature/export-range-filter`, still unmerged. Gates: typecheck 0, lint 0, build green, unit **312/312**, `e2e/export-range.spec.ts` **6/6** (5 T-185 + the new BUG-79 guard). BUGS.md BUG-79 marked fixed.
 - **Next up:** user approval to squash-merge into `dev`; release is a MINOR bump (2.10.1 → 2.11.0) at a separate, explicitly approved release.
+
+## Session 2026-12-05 14:02 — T-185 squash-merged to dev + v2.11.0 released
+
+### Changes
+- Squash-merged `feature/export-range-filter` into `dev` as **`9b6083a`** (`feat(export): add shared period picker for ledger PDFs (T-185, BUG-79)`), 22 files. Added the missing CHANGELOG `[Unreleased]` entry first (REPO_RULES §5) as `8453eb6` on the branch, so the squash carried it.
+- MINOR bump to **v2.11.0** on `dev` (VERSIONING §2: `feat:` + `Added`): `package.json`, `whatsNew.ts` entry, `CHANGELOG` heading moved out of Unreleased, README badge. BUGS.md BUG-79 was already `fixed`.
+- Merged `dev` → `master` (no-ff) per VERSIONING §5 and tagged `v2.11.0`, pushed with `--follow-tags`. `dev` fast-forwarded to `master`.
+
+### Skill(s) Used
+- senior-frontend, code-reviewer
+
+### Status
+- `dev` and `master` both at **v2.11.0** (`9b6083a` + bump). T-185 and BUG-79 shipped.
+- Gates on the merged result: typecheck 0, lint 0 warnings, build green, unit **312/312**, full Playwright **76/76** (~5.6 min), `detect-changes --scope compare --base-ref master` low risk / 0 affected processes.
+- **No open bugs.** Next up: dependency/bundle hygiene, S-5 search benchmark.
