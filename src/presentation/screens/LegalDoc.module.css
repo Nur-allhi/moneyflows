@@ -86,7 +86,7 @@
 .switchLink {
   font-size: var(--text-base);
   font-weight: 600;
-  color: var(--color-primary);
+color: var(--color-accent-text);
   text-decoration: none;
 }
 

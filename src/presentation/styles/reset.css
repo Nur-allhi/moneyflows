@@ -95,3 +95,14 @@ table {
     padding-bottom: calc(80px + env(safe-area-inset-bottom));
   }
 }
+
+/* BUG-77: one global guard covers every component animation, including ones
+   added later — per-file guards remain for components that opt out of motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

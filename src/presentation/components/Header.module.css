@@ -407,7 +407,7 @@
 
 .searchActiveBtn {
   background: var(--color-primary-glow);
-  color: var(--color-primary);
+color: var(--color-accent-text);
 }
 
 .settingsWrap {
@@ -650,4 +650,10 @@
   .header {
     display: none;
   }
+}
+
+/* BUG-75: 44x44 touch targets on phones. */
+@media (max-width: 768px) {
+  .searchClear { width: 44px; height: 44px; right: 0; }
+  .backBtn, .syncBtnMobile, .themeBtn, .mobileSettingsBtn, .mobileSearchBtn { width: 44px; height: 44px; }
 }

@@ -32,7 +32,7 @@
   border: 1px solid var(--color-primary);
   border-radius: var(--radius-md);
   background: transparent;
-  color: var(--color-primary);
+color: var(--color-accent-text);
   font-family: var(--font-display);
   font-size: var(--text-md);
   font-weight: 600;
@@ -248,7 +248,7 @@
     display: grid;
     place-items: center;
     font-size: var(--text-7xl);
-    color: var(--color-primary);
+color: var(--color-accent-text);
   }
 
   .emptyTitle {
@@ -355,6 +355,6 @@
     display: grid;
     place-items: center;
     font-size: var(--text-5xl);
-    color: var(--color-primary);
+color: var(--color-accent-text);
   }
 }

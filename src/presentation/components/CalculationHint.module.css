@@ -15,7 +15,7 @@
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
   background: color-mix(in oklch, var(--color-primary) 12%, var(--color-surface));
-  color: var(--color-primary);
+color: var(--color-accent-text);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }

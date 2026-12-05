@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 import { handleFormFocus } from '../utils/focus';
 import { useReplay } from '../hooks/useReplay';
 import styles from './Modal.module.css';
@@ -32,6 +33,8 @@ export function Modal({
   const [closeKey, replayClose] = useReplay();
   const [cancelKey, replayCancel] = useReplay();
   const [saveKey, replaySave] = useReplay();
+  const modalRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(modalRef, isOpen);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -52,6 +55,7 @@ export function Modal({
   return (
     <div className={styles.overlay} onClick={onClose}>
       <div
+        ref={modalRef}
         className={`${styles.modal} ${className}`}
         role="dialog"
         aria-modal="true"
