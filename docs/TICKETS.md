@@ -616,6 +616,18 @@ Branch `google_signin_backup`. Sequential tickets, one commit each. All UI passe
 **Batch note (2026-12-05):** Batch A is merged to `dev` (`e2e/accessibility-basics.spec.ts`); batch B is done on `feature/a11y-batch-b-focus` with `e2e/accessibility-batch-b.spec.ts`. All twelve bugs (BUG-66…BUG-77) are fixed: focus trap, 44px targets, contrast and reduced motion included. No open bugs from this workstream.
 **Acceptance:** every checked flow is keyboard-usable with visible focus and named controls, contrast/touch-target/reduced-motion findings are resolved or documented, defects have BUGS.md entries, the new guard plus the full suite pass, and typecheck/lint/build/`detect_changes` are green.
 
+### T-185 - Ledger PDF export period picker
+**Skill:** `frontend-design`, `ui-ux-pro-max`, `senior-frontend`
+**Effort:** M
+**File(s):** `src/presentation/utils/exportRange.ts` (+ tests), `src/presentation/components/ExportRangeSheet.tsx` (+ CSS), `src/presentation/hooks/useExportRange.tsx`, `src/presentation/screens/MemberProfile.tsx`, `src/presentation/screens/memberProfile/{LedgerSection,pdfExport}.tsx/.ts`, `src/presentation/screens/{GroupLedgerScreen,TagLedgerScreen}.tsx`, `src/presentation/screens/tagLedger/tagPdfExport.ts`, `src/otherLedgers/presentation/screens/OtherLedgerDetail.tsx`, `src/otherLedgers/presentation/otherLedgerPdfData.ts` (+ tests), `e2e/export-range.spec.ts`, the two existing specs that clicked Download PDF directly.
+**Content:**
+1. Add one shared calendar-period resolver — All time / This month / Last 3 months (current + previous two from the 1st) / This year / Custom From–To — with inclusive YYYY-MM-DD bounds, an inverted-range guard and a filename suffix. Reuse the member report's vocabulary; do not touch the loan ledger's existing date filter or the report screen.
+2. Add one picker (desktop modal, phone bottom sheet) opened by the Download PDF button on the member, group, tag and other-ledger ledgers. Presets are chips; Custom shows From/To `DatePicker` fields; Cancel/Download close the picker. The ledger on screen is unchanged. Follow `DESIGN_IDENTITY.md` §17: token-only CSS, focus ring, 44px phone targets, Esc/outside-click dismissal, and no `<label>` wrapper around `DatePicker` (BUG-51).
+3. Apply the chosen range on top of each ledger's current search/type filters. Re-anchor balances at the range start: member and group use current balance minus the exported net change; other ledgers use the last stored balance before the range start and walk the exported entries oldest→newest through one pure helper. Tag exports have no balance column. Totals and the PDF's Period line cover only exported rows.
+4. Unit-test the resolver and the other-ledger balance walk; add desktop/phone e2e coverage for the chooser, custom ranges, filenames and PDF contents. Update the two existing specs that assumed the button downloaded immediately.
+**Batch note (2026-12-05):** implemented on `feature/export-range-filter` off `dev`. Loan detail and the member report keep their own date filters; no version bump until release (a user-visible feature → MINOR at release per `VERSIONING.md` §2).
+**Acceptance:** all four ledgers open the picker, chosen presets and custom ranges change which rows are in the PDF without changing the on-screen ledger, All time keeps the old filenames and content, balances/totals agree with the range, and typecheck/lint/build/unit/full Playwright/`detect_changes` are green.
+
 ## Following Phase
 Candidates after cleanup: Other Ledgers V2 (dual-post, already spec'd), Supabase sync groundwork, budgets/goals expansion, CSV export.
 

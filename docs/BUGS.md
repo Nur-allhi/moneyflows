@@ -26,6 +26,16 @@ Living queue of known issues. Maintained per the BUG TRACKING PROTOCOL (AGENTS.m
 
 ---
 
+## BUG-79: Export period modal footer buttons are right-aligned and flush to the bottom
+- **Status:** fixed
+- **Severity:** low
+- **Found:** 2026-12-05 (during: page feedback on `/member/94cb0e09-...`, viewport 1864×949)
+- **Location:** `src/presentation/components/ExportRangeSheet.module.css` (`.footer`)
+- **Description:** In the T-185 export period picker the Cancel / Download PDF buttons sat at the right and hugged the bottom of the dialog. Expected: both buttons centred horizontally with clear space below them.
+- **Root Cause:** `ExportRangeSheet.module.css` used `justify-content: flex-end` with only a top margin, so the pair was pushed right and the dialog's bottom padding was the only breathing room.
+- **Fix Approach:** User explicitly requested centred buttons with bottom margin. `.footer` is now `justify-content: center` with `margin-bottom`; `.footer .cancelBtn` / `.footer .downloadBtn` opt out of Modal's broad `.footer button { flex: 1 }` with `flex: 0 0 auto` so the pair stays compact. The phone breakpoint keeps the same specificity and stretches both buttons to share the sheet width.
+- **Resolved:** 2026-12-05 — `feature/export-range-filter` (guard: `e2e/export-range.spec.ts` "the footer buttons are centred with space below them")
+
 ## BUG-66: Transaction wizard has no dialog semantics or Escape
 - **Status:** fixed
 - **Severity:** high

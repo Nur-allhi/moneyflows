@@ -14,6 +14,9 @@ import { useDebouncedValue } from '../../../presentation/utils/useDebouncedValue
 import { AddEntryModal } from '../components/AddEntryModal';
 import { RenameLedgerModal } from '../components/RenameLedgerModal';
 import { openTransactionDetail } from '../../../presentation/utils/openTransactionDetail';
+import { useExportRange } from '../../../presentation/hooks/useExportRange';
+import { exportRangeSuffix, type ExportRange } from '../../../presentation/utils/exportRange';
+import { rangedLedgerBalances } from '../otherLedgerPdfData';
 import styles from './OtherLedgerDetail.module.css';
 
 const FILTER_TABS = [
@@ -127,6 +130,16 @@ export function OtherLedgerDetail() {
     return list.sort((a, b) => (sortOrder === 'desc' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)));
   }, [displayed, filter, sortOrder]);
 
+  // The PDF covers every row matching the search/tabs, not the 10-row page slice
+  // `mobileFiltered` is built from — the same rule the other ledgers use.
+  const exportBase = useMemo(() => {
+    let list = [...searchFiltered];
+    if (filter === 'linked') list = list.filter((e) => !!e.linkedTransactionId);
+    else if (filter === 'standalone') list = list.filter((e) => !e.linkedTransactionId);
+    else if (filter !== 'all') list = list.filter((e) => (filter === 'debit' ? e.debit > 0 : e.credit > 0));
+    return list;
+  }, [searchFiltered, filter]);
+
   const handleRowClick = useCallback((row: LedgerRow) => {
     if (row.id) setEditId(row.id);
   }, []);
@@ -137,29 +150,48 @@ export function OtherLedgerDetail() {
     if (e?.linkedTransactionId) void openTransactionDetail(e.linkedTransactionId);
   }, [displayed]);
 
-  const downloadPdf = useCallback(async () => {
+  const downloadPdf = useCallback(async (range: ExportRange) => {
     if (!ledger) return;
     const { default: jsPDF } = await import('jspdf');
     const { default: autoTable } = await import('jspdf-autotable');
     const doc = new jsPDF();
     const pageW = doc.internal.pageSize.getWidth();
+
+    const ranged = rangedLedgerBalances(entries, range, ledger.openingBalance ?? 0)
+      .filter(({ entry }) => exportBase.some((e) => e.id === entry.id));
+    if (ranged.length === 0) return;
+
+    // One pure walk computes the opening balance and every exported row's
+    // balance; the header shows the closing balance of that same walk.
+    const rows = ranged.map(({ entry, balance }) => [
+      shortDate(entry.date, locale),
+      entry.description,
+      entry.debit ? formatAmount(entry.debit, locale, currency) : '',
+      entry.credit ? formatAmount(entry.credit, locale, currency) : '',
+      formatAmount(balance, locale, currency),
+    ]);
+    const running = ranged[ranged.length - 1]!.balance;
+
     doc.setFontSize(16);
     doc.text(ledger.name, pageW / 2, 20, { align: 'center' });
     doc.setFontSize(10);
     doc.text(`Owner: ${owner}`, 14, 28);
-    doc.text(`Starting: ${shortDate(ledger.startingDate, locale)}`, 14, 36);
-    const rows = mobileFiltered.map((e) => [shortDate(e.date, locale), e.description, e.debit ? formatAmount(e.debit, locale, currency) : '', e.credit ? formatAmount(e.credit, locale, currency) : '', formatAmount(e.balance, locale, currency)]);
-    if (rows.length === 0) return;
-    doc.text(`Balance: ${formatAmount(currentBalance, locale, currency)}`, pageW - 14, 28, { align: 'right' });
+    const rangedExport = !!range.start || !!range.end;
+    doc.text(rangedExport
+      ? `Period: ${range.label}`
+      : `Starting: ${shortDate(ledger.startingDate, locale)}`, 14, 36);
+    doc.text(`Balance: ${formatAmount(running, locale, currency)}`, pageW - 14, 28, { align: 'right' });
     autoTable(doc, {
       head: [['Date', 'Description', 'Debit', 'Credit', 'Balance']],
-      body: rows.map((r) => r as string[]),
+      body: rows,
       startY: 44,
       styles: { fontSize: 8, overflow: 'linebreak' },
       headStyles: { fillColor: [99, 102, 241] },
     });
-    doc.save(`other_ledger_${ledger.name}_${new Date().toISOString().slice(0, 10)}.pdf`);
-  }, [ledger, owner, locale, currency, mobileFiltered, currentBalance]);
+    doc.save(`other_ledger_${ledger.name}${exportRangeSuffix(range)}_${new Date().toISOString().slice(0, 10)}.pdf`);
+  }, [ledger, owner, locale, currency, exportBase, entries]);
+
+  const { openSheet, sheet } = useExportRange(downloadPdf);
 
   if (!ledger) {
     return (
@@ -210,7 +242,7 @@ export function OtherLedgerDetail() {
           onFilterChange={setFilter}
           searchQuery={ledgerQuery}
           onSearchChange={setLedgerQuery}
-          onDownloadPdf={downloadPdf}
+          onDownloadPdf={openSheet}
           sentinel={<div ref={sentinelRef} className={styles.sentinel} />}
           empty={mobileFiltered.length === 0 ? (
             ledgerQuery ? (
@@ -278,7 +310,7 @@ export function OtherLedgerDetail() {
             </div>
             <div className={styles.actions}>
               <LedgerSearch value={ledgerQuery} onChange={setLedgerQuery} />
-              <button className={styles.pdfBtn} onClick={downloadPdf} aria-label="Download PDF">
+              <button className={styles.pdfBtn} onClick={openSheet} aria-label="Download PDF">
                 <span className={styles.pdfBtnIcon}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
                 </span>
@@ -379,6 +411,7 @@ export function OtherLedgerDetail() {
           </BottomSheet>
         );
       })()}
+      {sheet}
     </div>
   );
 }

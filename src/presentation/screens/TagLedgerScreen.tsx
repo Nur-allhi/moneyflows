@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTransactionStore } from '../stores/useTransactionStore';
 import { useMemberStore } from '../stores/useMemberStore';
@@ -17,6 +17,8 @@ import type { LedgerRow } from '../components';
 import styles from './TagLedgerScreen.module.css';
 import { downloadTagPdf } from './tagLedger/tagPdfExport';
 import { createTagLedgerRowResolver } from '../utils/tagLedgerRow';
+import { useExportRange } from '../hooks/useExportRange';
+import { inExportRange, type ExportRange } from '../utils/exportRange';
 
 const CREDIT_TYPES = new Set(['income', 'loan_repayment', 'repay', 'loan_received']);
 const LOAN_TYPES = new Set(['lend', 'repay', 'loan_issue', 'loan_repayment', 'loan_received', 'loan_paidback']);
@@ -191,6 +193,22 @@ export function TagLedgerScreen() {
   // No running balance here on purpose: a tag spans accounts, so a cumulative
   // balance over the filtered subset would be a number that exists nowhere.
 
+  const downloadPdf = useCallback((range: ExportRange) => {
+    const txs = filteredSorted.filter((tx) => inExportRange(tx.date, range));
+    if (txs.length === 0 || !tag) return;
+    void downloadTagPdf({
+      tag,
+      txs,
+      resolve: resolveRow,
+      isCredit: (tx) => CREDIT_TYPES.has(tx.type),
+      locale,
+      currency,
+      range,
+    });
+  }, [filteredSorted, resolveRow, locale, currency, tag]);
+
+  const { openSheet, sheet } = useExportRange(downloadPdf);
+
   if (!tag) {
     return (
       <div className={styles.page}>
@@ -326,19 +344,6 @@ export function TagLedgerScreen() {
     );
   }
 
-  /** Exports the rows the reader sees: search narrowed, sort ordered. */
-  const handleDownloadPdf = () => {
-    if (filteredSorted.length === 0) return;
-    void downloadTagPdf({
-      tag,
-      txs: filteredSorted,
-      resolve: resolveRow,
-      isCredit: (tx) => CREDIT_TYPES.has(tx.type),
-      locale,
-      currency,
-    });
-  };
-
   // BUG-58: same row shape the other registers feed LedgerTable. `debit`/`credit`
   // stay undefined on the empty side so the table prints its own em-dash.
   const ledgerRows: LedgerRow[] = filteredSorted.map((tx) => {
@@ -368,7 +373,7 @@ export function TagLedgerScreen() {
         </h2>
         <button
           className={`${styles.pdfBtn} ${pdfKey > 0 ? 'anim-pop' : ''}`}
-          onClick={() => { replayPdf(); handleDownloadPdf(); }}
+          onClick={() => { replayPdf(); openSheet(); }}
           title="Download PDF"
           aria-label="Download PDF"
           disabled={filteredSorted.length === 0}
@@ -452,6 +457,7 @@ export function TagLedgerScreen() {
           </table>
         </div>
       )}
+      {sheet}
     </div>
   );
 }

@@ -1,0 +1,164 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.description {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip,
+.cancelBtn,
+.downloadBtn {
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.chip {
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-secondary);
+  padding: var(--space-2) var(--space-4);
+}
+
+.chip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: 0 0 var(--space-3) color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+.chipActive {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  font-weight: 700;
+}
+
+.chip:active,
+.cancelBtn:active,
+.downloadBtn:active {
+  transform: scale(0.96);
+}
+
+.chip:focus-visible,
+.cancelBtn:focus-visible,
+.downloadBtn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.dateRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.dateField {
+  display: flex;
+  flex: 1 1 10rem;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.dateLabel {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.error {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-danger);
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+/* BUG-79: keep both buttons their natural width when centred, so the desktop
+   footer reads as a pair rather than two stretched bars. */
+.footer .cancelBtn,
+.footer .downloadBtn {
+  flex: 0 0 auto;
+}
+
+.cancelBtn {
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-secondary);
+  padding: var(--space-2) var(--space-4);
+}
+
+.cancelBtn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-text);
+}
+
+.downloadBtn {
+  border: 1px solid var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 18%, transparent);
+  color: var(--color-primary);
+  padding: var(--space-2) var(--space-5);
+  font-weight: 700;
+}
+
+.downloadBtn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-primary) 28%, transparent);
+  box-shadow: 0 0 var(--space-4) color-mix(in srgb, var(--color-primary) 30%, transparent);
+}
+
+.downloadBtn:disabled,
+.chip:disabled,
+.cancelBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 1023px) {
+  .chip,
+  .cancelBtn,
+  .downloadBtn {
+    min-height: 44px;
+  }
+
+  .footer {
+    justify-content: stretch;
+  }
+
+  /* Same specificity as the desktop rule above, so the phone layout still
+     stretches both buttons to share the sheet width. */
+  .footer .cancelBtn,
+  .footer .downloadBtn {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip,
+  .cancelBtn,
+  .downloadBtn {
+    transition: none;
+  }
+}

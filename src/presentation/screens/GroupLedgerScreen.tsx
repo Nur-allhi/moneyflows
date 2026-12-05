@@ -17,6 +17,8 @@ import { withRunningBalances } from '../utils/runningBalance';
 import { memberLedgerDelta } from '../utils/memberLedger';
 import { groupLegs, pdfDescription } from '../utils/groupLedgerLegs';
 import { matchesLedgerTab, type LedgerTab } from '../constants/ledgerTabs';
+import { useExportRange } from '../hooks/useExportRange';
+import { exportRangeSuffix, inExportRange, type ExportRange } from '../utils/exportRange';
 import styles from './GroupLedgerScreen.module.css';
 
 const TX_TABS = [
@@ -192,13 +194,15 @@ export function GroupLedgerScreen() {
     if (tx) useModalStore.getState().open('transaction-detail', { transaction: tx });
   }, [txs]);
 
-  const handleDownloadPdf = useCallback(async () => {
+  const handleDownloadPdf = useCallback(async (range: ExportRange) => {
     const { default: jsPDF } = await import('jspdf');
     const { default: autoTable } = await import('jspdf-autotable');
 
     // BUG-28: the statement covers the whole ledger matching the search, not
-    // the page slice rendered on screen.
-    const exportRows = withRunningBalances(searchFilteredAll, (tx) => memberLedgerDelta(tx, accountSet), totalBalance);
+    // the page slice rendered on screen. T-185: the chosen export period narrows
+    // that set; the balance walk starts from the range's opening balance.
+    const exportTxs = searchFilteredAll.filter((tx) => inExportRange(tx.date, range));
+    const exportRows = withRunningBalances(exportTxs, (tx) => memberLedgerDelta(tx, accountSet), totalBalance);
 
     if (exportRows.length === 0) return;
 
@@ -210,10 +214,11 @@ export function GroupLedgerScreen() {
     doc.setFontSize(16);
     doc.text(groupName, pageW / 2, 20, { align: 'center' });
     doc.setFontSize(10);
-    const firstTx = searchFilteredAll[0];
-    const lastTx = searchFilteredAll[searchFilteredAll.length - 1];
+    const firstTx = exportTxs[0];
+    const lastTx = exportTxs[exportTxs.length - 1];
+    const ranged = !!range.start || !!range.end;
     const dateRange = firstTx && lastTx
-      ? `${shortDate(firstTx.date, locale)} - ${shortDate(lastTx.date, locale)}`
+      ? `${shortDate(firstTx.date, locale)} - ${shortDate(lastTx.date, locale)}${ranged ? ` (${range.label})` : ''}`
       : '';
     if (dateRange) doc.text(`Period: ${dateRange}`, 14, 28);
     doc.text(`Accounts: ${accountIds.length}`, 14, 36);
@@ -284,8 +289,10 @@ export function GroupLedgerScreen() {
     });
 
     doc.text('MoneyFlows \u2014 System generated report', pageW / 2, doc.internal.pageSize.getHeight() - 10, { align: 'center' });
-    doc.save(`${groupName.replace(/\s+/g, '_')}_ledger.pdf`);
+    doc.save(`${groupName.replace(/\s+/g, '_')}_ledger${exportRangeSuffix(range)}.pdf`);
   }, [groupName, searchFilteredAll, accountIds.length, totalBalance, locale, currency, accountSet, legsOf]);
+
+  const { openSheet, sheet } = useExportRange(handleDownloadPdf);
 
   if (loading) return <div className={styles.loading}>Loading...</div>;
 
@@ -306,7 +313,7 @@ export function GroupLedgerScreen() {
           onFilterChange={setTypeFilter}
           searchQuery={ledgerQuery}
           onSearchChange={setLedgerQuery}
-          onDownloadPdf={handleDownloadPdf}
+          onDownloadPdf={openSheet}
           loadingMore={loadingMore}
           sentinel={<div ref={sentinelRef} style={{ height: 1 }} />}
           empty={mobileLegs.length === 0 ? <div className={styles.empty}>No entries found</div> : undefined}
@@ -349,7 +356,7 @@ export function GroupLedgerScreen() {
             </div>
             <div className={styles.actions}>
               <LedgerSearch value={ledgerQuery} onChange={setLedgerQuery} />
-              <button className={styles.pdfBtn} onClick={handleDownloadPdf} aria-label="Download PDF">
+              <button className={styles.pdfBtn} onClick={openSheet} aria-label="Download PDF">
                 <span className={styles.pdfBtnIcon}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
                 </span>
@@ -412,6 +419,7 @@ export function GroupLedgerScreen() {
           {ledgerRows.length === 0 && <div className={styles.empty}>No entries found</div>}
         </>
       )}
+      {sheet}
     </div>
   );
 }

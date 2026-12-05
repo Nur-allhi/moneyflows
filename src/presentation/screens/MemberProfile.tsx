@@ -2,6 +2,8 @@ import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { GlassPanel } from '../components';
 import { useReplay } from '../hooks/useReplay';
+import { useExportRange } from '../hooks/useExportRange';
+import type { ExportRange } from '../utils/exportRange';
 import { useModalStore } from '../stores/useModalStore';
 import { useTransactionStore } from '../stores/useTransactionStore';
 import styles from './MemberProfile.module.css';
@@ -34,9 +36,11 @@ export function MemberProfile() {
 
   const handleSelectAccount = useCallback((acctId: string | null) => setSelectedAccountId(acctId), [setSelectedAccountId]);
 
-  const downloadPdf = useCallback(() => {
-    void downloadMemberPdf({ member, selectedAcct, selectedAccountId, memberAccounts, sortedTxs, ledgerFilter, ledgerQuery, locale, currency, showBalance });
+  const downloadPdf = useCallback((range: ExportRange) => {
+    void downloadMemberPdf({ member, selectedAcct, selectedAccountId, memberAccounts, sortedTxs, ledgerFilter, ledgerQuery, locale, currency, showBalance, range });
   }, [member, selectedAcct, selectedAccountId, memberAccounts, sortedTxs, ledgerFilter, ledgerQuery, locale, currency, showBalance]);
+
+  const { openSheet, sheet } = useExportRange(downloadPdf);
 
   const onRowClick = useCallback((row: { id?: string }) => {
     const tx = transactions.find((t) => t.id === row.id);
@@ -66,9 +70,10 @@ export function MemberProfile() {
         ledgerQuery={ledgerQuery} setLedgerQuery={setLedgerQuery} tagFilter={tagFilter} setTagFilter={setTagFilter} ledgerTagOptions={ledgerTagOptions}
         sortOrder={sortOrder} setSortOrder={setSortOrder}
         showBalance={showBalance} displayLimit={displayLimit} onReachEnd={handleReachEnd} onRowClick={onRowClick as never} onOpeningBalance={onOpeningBalance}
-        txCount={txCount} selectedAcct={selectedAcct} transactions={transactions} downloadPdf={downloadPdf}
+        txCount={txCount} selectedAcct={selectedAcct} transactions={transactions} onOpenExport={openSheet}
         focusTxId={focusTxId} onFocusConsumed={clearFocusTx}
       />
+      {sheet}
     </div>
   );
 }
