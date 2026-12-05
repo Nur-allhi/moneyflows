@@ -7,6 +7,15 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    version: '2.11.0',
+    items: [
+      'Downloading a ledger PDF now asks which dates to include: All time, This month, Last 3 months, This year, or your own From and To dates.',
+      'Only the matching rows go into the PDF, and any search or filter on the ledger still applies. Opening and closing balances are recalculated for the dates you picked, so a part-year statement still adds up.',
+      'The saved file name includes the dates it covers, so several exports of the same ledger no longer look identical.',
+      'The period chooser’s buttons now sit in the middle of its window with a little space below them.',
+    ],
+  },
+  {
     version: '2.10.1',
     items: [
       'The transaction form now behaves like a proper dialog: Escape closes it, and Enter activates the button you are on.',
