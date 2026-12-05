@@ -96,7 +96,7 @@
   border: 1px solid var(--color-primary);
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--color-primary);
+color: var(--color-accent-text);
   font-family: inherit;
   font-size: var(--text-sm);
   font-weight: 600;
@@ -121,7 +121,7 @@
   border: 1px solid var(--color-primary);
   border-radius: var(--radius-md);
   background: transparent;
-  color: var(--color-primary);
+color: var(--color-accent-text);
   font-family: var(--font-display);
   font-size: var(--text-md);
   font-weight: 600;
@@ -288,7 +288,7 @@
   border: 1px solid var(--color-primary);
   border-radius: 999px;
   background: transparent;
-  color: var(--color-primary);
+color: var(--color-accent-text);
   font-family: var(--font-display);
   font-size: var(--text-base);
   font-weight: 600;
@@ -550,7 +550,7 @@
   white-space: nowrap;
 }
 .ledgerFilterIconBtnActive .filterLabel {
-  color: var(--color-primary);
+color: var(--color-accent-text);
 }
 
 .drawerToggle {
@@ -641,7 +641,7 @@
   border-radius: 999px;
   padding-left: 5px;
   border-color: var(--color-primary);
-  color: var(--color-primary);
+color: var(--color-accent-text);
 }
 
 .pdfBtn:hover :global(.anim-target) {
@@ -705,7 +705,7 @@
 
 .showAllBtn:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+color: var(--color-accent-text);
 }
 
 .showAllBtn:focus-visible {
@@ -936,7 +936,7 @@
 }
 
 .heroEditBtn:hover {
-  color: var(--color-primary);
+color: var(--color-accent-text);
   background: var(--color-surface);
   border-color: var(--color-primary);
   transform: scale(1.08);
@@ -994,7 +994,7 @@
 
 .pillTransfer {
   background: color-mix(in oklch, var(--color-primary) 20%, transparent);
-  color: var(--color-primary);
+color: var(--color-accent-text);
 }
 
 .pillLabel {
@@ -1277,7 +1277,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--color-text-secondary);
+  color: var(--color-text); /* BUG-76: secondary grey failed 4.5:1 in dark */
 }
 
 .txDesc {
@@ -1497,4 +1497,10 @@
 .tagSelect:focus {
   outline: none;
   border-color: var(--color-primary, #8b5cf6);
+}
+
+/* BUG-75: 44x44 touch targets on phones. */
+@media (max-width: 768px) {
+  .ledgerFilterBtn, .downloadBtn, .acctActionBtn, .heroEditBtn { width: 44px; height: 44px; }
+  .filterPill, .tagSelect { min-height: 44px; }
 }

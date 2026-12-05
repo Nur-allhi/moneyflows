@@ -48,7 +48,7 @@
 
 .pdfBtn:hover:not(:disabled) {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+color: var(--color-accent-text);
   background: var(--color-surface-hover);
 }
 

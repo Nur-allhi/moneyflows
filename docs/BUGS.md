@@ -26,46 +26,6 @@ Living queue of known issues. Maintained per the BUG TRACKING PROTOCOL (AGENTS.m
 
 ---
 
-## BUG-68: Shared Modal and BottomSheet do not trap or restore focus
-- **Status:** open
-- **Severity:** high
-- **Found:** 2026-12-04 (during: T-184 runtime + code audit)
-- **Location:** `src/presentation/components/Modal.tsx:36-75`, `BottomSheet.tsx:14-40`
-- **Description:** After opening an overlay, repeated Tab moves focus into the page behind it; 15/15 Tab presses left the open wizard overlay. Closing can leave focus on a detached element. Expected: focus starts inside, stays inside until closed, then returns to the trigger.
-- **Root Cause:** Components declare `role="dialog"`/`aria-modal` but implement no focus trap, initial focus, or focus restore.
-- **Fix Approach:** (not yet agreed — see §3.10)
-- **Resolved:**
-
-## BUG-75: Several phone controls are smaller than a 44x44 touch target
-- **Status:** open
-- **Severity:** medium
-- **Found:** 2026-12-04 (during: T-184 runtime audit at 390px)
-- **Location:** `Header.module.css:509-617` (40x40 icons), `Modal.module.css:56-58`, `TransactionFormModal.module.css:61-63,659-693`, `RecycleRow.module.css:88-90`, `MemberProfile.module.css:1090-1493`, `MobileLedger.module.css:37-42`
-- **Description:** Runtime measurement found 40x40 header buttons (Search, Settings, theme, cloud sync); CSS review finds more 22–36px controls. Expected: at least 44x44 (or an equivalent hit area) on phones.
-- **Root Cause:** Fixed icon-button sizes below the touch-target minimum.
-- **Fix Approach:** (not yet agreed — see §3.10)
-- **Resolved:**
-
-## BUG-76: Text contrast below 4.5:1 in the dark dashboard and some accents
-- **Status:** open
-- **Severity:** medium
-- **Found:** 2026-12-04 (during: T-184 runtime contrast measurement)
-- **Location:** `screens/dashboard/sections.tsx` (`.txMonth`), `styles/tokens.css:103-117,147-165`
-- **Description:** The dashboard month labels measure 3.56–3.85:1 in dark mode (oklch 0.6 grey). Static review also flags `--color-text-on-primary` on coral/pink/teal and `--color-primary` used as text on light paper for some accents. Expected: 4.5:1 for normal text in every theme/accent.
-- **Root Cause:** Grey/accent token choices on their actual surfaces.
-- **Fix Approach:** (not yet agreed — see §3.10; accent palette changes may need a product decision)
-- **Resolved:**
-
-## BUG-77: Reduced-motion guards missing from several animated components
-- **Status:** open
-- **Severity:** low
-- **Found:** 2026-12-04 (during: T-184 accessibility audit)
-- **Location:** `Modal.module.css:10-26`, `BottomSheet.module.css:16-34`, `SegmentedTabs.module.css:50-58`, `GlobalSearch.module.css`, `MobileLedger.module.css`, `PageTransition.module.css`, `Dashboard.module.css`, `MemberProfile.module.css`, `SetupWizard.module.css`, `glassmorphism.css`, `App.module.css`
-- **Description:** These CSS files define animations without a `prefers-reduced-motion: reduce` fallback. Expected: motion is disabled or reduced when the OS requests it.
-- **Root Cause:** Guards were added to 13 files but not these.
-- **Fix Approach:** (not yet agreed — see §3.10)
-- **Resolved:**
-
 ## BUG-66: Transaction wizard has no dialog semantics or Escape
 - **Status:** fixed
 - **Severity:** high
@@ -85,6 +45,16 @@ Living queue of known issues. Maintained per the BUG TRACKING PROTOCOL (AGENTS.m
 - **Root Cause:** A blanket `onKeyDown` on both layout wrappers intercepts Enter before the target control.
 - **Fix Approach:** Removed the blanket Enter-to-submit handler on both form wrappers; native control activation restored.
 - **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); pending merge.
+
+## BUG-68: Shared Modal and BottomSheet do not trap or restore focus
+- **Status:** fixed
+- **Severity:** high
+- **Found:** 2026-12-04 (during: T-184 runtime + code audit)
+- **Location:** `src/presentation/components/Modal.tsx:36-75`, `BottomSheet.tsx:14-40`
+- **Description:** After opening an overlay, repeated Tab moves focus into the page behind it; 15/15 Tab presses left the open wizard overlay. Closing can leave focus on a detached element. Expected: focus starts inside, stays inside until closed, then returns to the trigger.
+- **Root Cause:** Components declare `role="dialog"`/`aria-modal` but implement no focus trap, initial focus, or focus restore.
+- **Fix Approach:** New useFocusTrap hook used by Modal, BottomSheet and the wizard: focus starts inside, Tab/Shift+Tab stays inside, and focus returns to the trigger on close.
+- **Resolved:** 2026-12-05 — fixed on `feature/a11y-batch-b-focus` (T-184 batch B); pending merge.
 
 ## BUG-69: Form labels are spans with no association to their inputs
 - **Status:** fixed
@@ -145,6 +115,38 @@ Living queue of known issues. Maintained per the BUG TRACKING PROTOCOL (AGENTS.m
 - **Root Cause:** Visual-only state and generic names; missing ARIA attributes.
 - **Fix Approach:** Recycle rows name the item in each action, the search input is a combobox, tabs/pills report aria-pressed, and SegmentedTabs supports Left/Right arrows.
 - **Resolved:** 2026-12-04 — fixed on `feature/accessibility-checks` (T-184 batch A); pending merge.
+
+---
+
+## BUG-75: Several phone controls are smaller than a 44x44 touch target
+- **Status:** fixed
+- **Severity:** medium
+- **Found:** 2026-12-04 (during: T-184 runtime audit at 390px)
+- **Location:** `Header.module.css:509-617` (40x40 icons), `Modal.module.css:56-58`, `TransactionFormModal.module.css:61-63,659-693`, `RecycleRow.module.css:88-90`, `MemberProfile.module.css:1090-1493`, `MobileLedger.module.css:37-42`
+- **Description:** Runtime measurement found 40x40 header buttons (Search, Settings, theme, cloud sync); CSS review finds more 22–36px controls. Expected: at least 44x44 (or an equivalent hit area) on phones.
+- **Root Cause:** Fixed icon-button sizes below the touch-target minimum.
+- **Fix Approach:** Phone-only media queries give header/wizard/modal/recycle/ledger icon controls a 44x44 hit area and pill/select controls a 44px min-height; desktop visuals unchanged.
+- **Resolved:** 2026-12-05 — fixed on `feature/a11y-batch-b-focus` (T-184 batch B); pending merge.
+
+## BUG-76: Text contrast below 4.5:1 in the dark dashboard and some accents
+- **Status:** fixed
+- **Severity:** medium
+- **Found:** 2026-12-04 (during: T-184 runtime contrast measurement)
+- **Location:** `screens/dashboard/sections.tsx` (`.txMonth`), `styles/tokens.css:103-117,147-165`
+- **Description:** The dashboard month labels measure 3.56–3.85:1 in dark mode (oklch 0.6 grey). Static review also flags `--color-text-on-primary` on coral/pink/teal and `--color-primary` used as text on light paper for some accents. Expected: 4.5:1 for normal text in every theme/accent.
+- **Root Cause:** Grey/accent token choices on their actual surfaces.
+- **Fix Approach:** Root --color-text-on-primary switched to dark text; new --color-accent-text darkens accents for text on light paper while hues stay the same; txMonth uses the high-contrast text token.
+- **Resolved:** 2026-12-05 — fixed on `feature/a11y-batch-b-focus` (T-184 batch B); pending merge.
+
+## BUG-77: Reduced-motion guards missing from several animated components
+- **Status:** fixed
+- **Severity:** low
+- **Found:** 2026-12-04 (during: T-184 accessibility audit)
+- **Location:** `Modal.module.css:10-26`, `BottomSheet.module.css:16-34`, `SegmentedTabs.module.css:50-58`, `GlobalSearch.module.css`, `MobileLedger.module.css`, `PageTransition.module.css`, `Dashboard.module.css`, `MemberProfile.module.css`, `SetupWizard.module.css`, `glassmorphism.css`, `App.module.css`
+- **Description:** These CSS files define animations without a `prefers-reduced-motion: reduce` fallback. Expected: motion is disabled or reduced when the OS requests it.
+- **Root Cause:** Guards were added to 13 files but not these.
+- **Fix Approach:** One global prefers-reduced-motion guard in reset.css disables animation/transition/scroll motion for all components, including future ones.
+- **Resolved:** 2026-12-05 — fixed on `feature/a11y-batch-b-focus` (T-184 batch B); pending merge.
 
 ---
 

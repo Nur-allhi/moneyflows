@@ -140,3 +140,8 @@
   opacity: 0.9;
   box-shadow: 0 0 20px var(--color-primary-glow);
 }
+
+/* BUG-75: 44x44 touch targets on phones. */
+@media (max-width: 768px) {
+  .close { width: 44px; height: 44px; }
+}

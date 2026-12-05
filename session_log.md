@@ -3558,3 +3558,21 @@ typecheck / full `eslint src --max-warnings 0` / vitest 31 / build pass on every
 - `dev` = `ab0e981`, pushed; ahead of `master` (v2.10.0, untouched) with T-183 and T-184 batch A. `feature/accessibility-checks` kept on the remote. **Open bugs:** BUG-68 (shared focus trap), BUG-75 (44px targets), BUG-76 (contrast), BUG-77 (reduced motion).
 - **Next up:** batch B + focus trap, or the other candidates — dependency/bundle hygiene, S-5 search benchmark.
 
+## Session 2026-12-05 11:17 — accessibility batch B + focus trap (T-184)
+
+### Changes
+- User asked for batch B + BUG-68 focus trap. Created `feature/a11y-batch-b-focus` off `dev` (no merge, no version bump). No new dependency — the user chose "swap text token, keep hues" for the accent half of BUG-76.
+- **BUG-68:** new `src/presentation/hooks/useFocusTrap.ts` (initial focus, Tab/Shift+Tab cycling, focus restored to trigger on close), used by `Modal`, `BottomSheet` and the transaction wizard's visible layout tree. GitNexus warned CRITICAL/HIGH for Modal/BottomSheet (name expansion); text search confirmed ~20 real modal/sheet call sites and all edits were additive focus behaviour only.
+- **BUG-75:** phone-only media queries in six CSS modules give header, wizard, modal, recycle and ledger icon controls 44×44 hit areas and pills/selects a 44px minimum height; desktop unchanged.
+- **BUG-77:** a single global `prefers-reduced-motion` guard in `reset.css` covers all component animations.
+- **BUG-76:** measured all six accents in-browser (white on violet/blue/coral/pink was 3.6–3.97:1). Root `--color-text-on-primary` is now dark text; a new `--color-accent-text` darkens accent-as-text on light paper while keeping hues; accent text declarations across presentation CSS now use it; `.txMonth` uses the high-contrast text token. New e2e guard asserts every accent clears 4.5:1.
+- Added `e2e/accessibility-batch-b.spec.ts` (6 cases: wizard trap, shared Modal trap, 44px phone targets, reduced motion, accent contrast, month-label contrast). Deleted the throwaway accent-measurement spec after use.
+- Docs: CHANGELOG `[Unreleased] Fixed` updated, TICKETS batch note updated, BUGS.md BUG-68/75/76/77 closed and re-sorted — all twelve T-184 bugs are now fixed with no open bugs.
+
+### Skill(s) Used
+- ui-ux-pro-max, code-reviewer
+
+### Status
+- On `feature/a11y-batch-b-focus`, one commit pending. Gates green: `typecheck` 0, `lint --max-warnings 0` 0, build green (earlier in the batch), unit **299/299**, Playwright **70/70** (64 existing + 6 new). `detect_changes --scope all`: no graph changes; `git diff --check` clean. `master` untouched at v2.10.0.
+- **Next up:** user approval to squash-merge into `dev`; then dependency/bundle hygiene or S-5 search benchmark.
+

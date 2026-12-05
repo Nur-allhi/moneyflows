@@ -816,7 +816,7 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: var(--color-text-secondary);
+    color: var(--color-text); /* BUG-76: secondary grey measured 3.56–3.85:1 on dark */
   }
 
   .txDesc {
